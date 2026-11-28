@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Ведомости RU для Autodesk Civil 3D 2025 (.NET 8).
+    Сборка: dotnet build -c Release
+    Ссылки на API берутся из официальных NuGet-пакетов Autodesk (только для компиляции,
+    в выходную папку библиотеки Autodesk не копируются).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <OutputType>Library</OutputType>
+    <AssemblyName>VedomostiRU</AssemblyName>
+    <RootNamespace>VedomostiRU</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Version>1.0.0</Version>
+    <NoWarn>$(NoWarn);CA1416;MSB3270;NU1701</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoCAD.NET" Version="25.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Civil3D.NET" Version="13.7.1175" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
