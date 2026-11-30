@@ -1,12 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Ведомости RU для Autodesk Civil 3D 2025 (.NET 8).
+    Ведомости RU для Autodesk Civil 3D 2024 и 2025.
+      net48           — Civil 3D 2024 (AutoCAD R24.3, .NET Framework 4.8)
+      net8.0-windows  — Civil 3D 2025 (AutoCAD R25.0, .NET 8)
     Сборка: dotnet build -c Release
-    Ссылки на API берутся из официальных NuGet-пакетов Autodesk (только для компиляции,
-    в выходную папку библиотеки Autodesk не копируются).
+    Ссылки на API — официальные NuGet-пакеты Autodesk (только для компиляции,
+    библиотеки Autodesk в выходную папку не копируются).
   -->
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <OutputType>Library</OutputType>
     <AssemblyName>VedomostiRU</AssemblyName>
@@ -15,11 +17,23 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <PlatformTarget>x64</PlatformTarget>
-    <EnableDynamicLoading>true</EnableDynamicLoading>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <NoWarn>$(NoWarn);CA1416;MSB3270;NU1701</NoWarn>
   </PropertyGroup>
-  <ItemGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+
+  <!-- Civil 3D 2024 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="AutoCAD.NET" Version="24.3.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Civil3D.NET" Version="13.6.1781" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Civil 3D 2025 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
     <PackageReference Include="AutoCAD.NET" Version="25.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Civil3D.NET" Version="13.7.1175" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>

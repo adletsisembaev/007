@@ -29,6 +29,7 @@ namespace VedomostiRU.Reports
             public Point2d Pi;             // вершина угла
             public bool PiValid;
             public double T1, T2, K, B, D, PiStation;
+            public double AzIn, AzOut;     // дирекционные углы входящей и исходящей прямых, рад
         }
 
         internal static List<Curve> Curves(Alignment al)
@@ -83,6 +84,8 @@ namespace VedomostiRU.Reports
             Vector2d d1 = Geo.Tangent(al, c.S0, -1);
             Vector2d d2 = Geo.Tangent(al, c.S1, +1);
             Point2d p0 = Geo.At(al, c.S0), p1 = Geo.At(al, c.S1);
+            c.AzIn = Fmt.Azimuth(d1.X, d1.Y);
+            c.AzOut = Fmt.Azimuth(d2.X, d2.Y);
             c.Theta = Fmt.NormPi(Math.Atan2(d2.Y, d2.X) - Math.Atan2(d1.Y, d1.X));
             c.K = c.S1 - c.S0;
 
@@ -207,9 +210,10 @@ namespace VedomostiRU.Reports
             List<Curve> curves = Curves(al);
 
             var r = new Report("Ведомость кривых", "Кривые",
-                "№\nкривой", "Вершина\nугла ПК", "Угол\nповорота", "Направление",
+                "№\nкривой", "Вершина\nугла ПК", "X\nвершины", "Y\nвершины", "Угол\nповорота", "Направление",
                 "R, м", "L1\nперех., м", "L2\nперех., м", "T1, м", "T2, м", "K, м", "Б, м", "Д, м",
-                "НК ПК", "КК ПК", "Длина\nкруговой\nкривой, м")
+                "НК ПК", "КК ПК", "Длина\nкруговой\nкривой, м",
+                "Дирекционный\nугол входящей\nпрямой", "Дирекционный\nугол исходящей\nпрямой", "Румб\nисходящей\nпрямой")
             { Subtitle = Subtitle(al) };
 
             int n = 0; double sumK = 0;
@@ -218,12 +222,14 @@ namespace VedomostiRU.Reports
                 n++;
                 double kc = c.K - c.L1 - c.L2;
                 sumK += c.K;
-                r.Add(n.ToString(), Fmt.Pk(c.PiStation), Fmt.Dms(Math.Abs(c.Theta)), c.Theta > 0 ? "лево" : "право",
+                r.Add(n.ToString(), Fmt.Pk(c.PiStation), X(c.Pi), Y(c.Pi), Fmt.Dms(Math.Abs(c.Theta)), c.Theta > 0 ? "лево" : "право",
                     Fmt.N(c.R, 2), c.L1 > 0 ? Fmt.N(c.L1, 2) : "", c.L2 > 0 ? Fmt.N(c.L2, 2) : "",
                     Fmt.N(c.T1, 2), Fmt.N(c.T2, 2), Fmt.N(c.K, 2), Fmt.N(c.B, 2), Fmt.N(c.D, 2),
-                    Fmt.Pk(c.S0), Fmt.Pk(c.S1), c.HasArc ? Fmt.N(kc, 2) : "");
+                    Fmt.Pk(c.S0), Fmt.Pk(c.S1), c.HasArc ? Fmt.N(kc, 2) : "",
+                    Fmt.Dms(c.AzIn), Fmt.Dms(c.AzOut), Fmt.Rumb(c.AzOut));
             }
-            r.AddTotal("Итого", "", "", "", "", "", "", "", "", Fmt.N(sumK, 2));
+            r.AddTotal("Итого", "", "", "", "", "", "", "", "", "", "", Fmt.N(sumK, 2));
+            r.Notes.Add("Дирекционные углы — по касательным (прямым) до и после кривой, от севера по часовой стрелке. X — на север, Y — на восток.");
             return r;
         }
 
