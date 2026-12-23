@@ -13,7 +13,8 @@ from pathlib import Path
 
 NORMS_PATH = Path(__file__).resolve().parent.parent / "assets" / "norms_rk.json"
 INDUSTRIAL = "промышленная"     # подъезды к скважинам и площадкам: СП РК 3.03-122, таблиц в навыке нет
-CATEGORIES = ("I-а", "I-б", "II", "III", "IV", "V", INDUSTRIAL)
+IVV = "IV-в"                    # вспомогательные дороги предприятий, подъезды к отдельным скважинам
+CATEGORIES = ("I-а", "I-б", "II", "III", "IV", "V", IVV, INDUSTRIAL)
 TERRAINS = ("основные", "пересеченная", "горная")
 EPS = 1e-6
 
@@ -260,15 +261,19 @@ def load_project(path: str | Path) -> Project:
     norms = json.loads(NORMS_PATH.read_text(encoding="utf-8"))
     road = raw.get("road") or {}
     category, terrain = road.get("category"), road.get("terrain", "основные")
+    if str(category).replace("-", "").replace(" ", "").lower() in ("ivв", "4в", "ivb", "4b"):
+        category = IVV
     if category not in CATEGORIES:
         raise InputError(f"road.category: нужно одно из {', '.join(CATEGORIES)} (кириллица «а», «б»)")
     if terrain not in TERRAINS:
         raise InputError(f"road.terrain: нужно одно из {', '.join(TERRAINS)}")
     if road.get("territory", "незастроенная") not in ("незастроенная", "застроенная"):
         raise InputError("road.territory: «незастроенная» или «застроенная»")
-    if category == INDUSTRIAL and not road.get("design_speed"):
+    if category in (INDUSTRIAL, IVV) and not road.get("design_speed"):
         raise InputError("Для промышленной дороги укажите road.design_speed из задания")
     speed = road.get("design_speed") or norms["table3_design_speed"][category][TERRAINS.index(terrain)]
+    if category == IVV and str(speed) not in norms["industrial_IVv"]["min_by_speed"]:
+        raise InputError(f"road.design_speed {speed}: для IV-в в навыке есть 30, 40, 50, 60")
     if str(speed) not in norms["table8_geometry"]:
         raise InputError(f"road.design_speed {speed}: в таблице 8 СП такой скорости нет")
     ch = Chainage(raw.get("broken_pickets"))
@@ -327,6 +332,36 @@ def _runs(d: DesignLine, lo: float) -> list[tuple[float, float, float, float]]:
     return [tuple(r) for r in out]
 
 
+def _check_ivv(p, t, rsag_main, own, base, plan_curves, add):
+    """IV-в: отступления от основных норм, которые допустимы, но требуют обоснования."""
+    d, pk, b = p.design, p.ch.format, t["basic"]
+    usual = max(v for k, v in t["speeds"].items())
+    if p.speed > usual:
+        add("ЗАМЕЧАНИЕ", "нормы", f"{p.speed} км/ч выше расчётной скорости IV-в по табл. 45 (до {usual} км/ч): скорость подтвердить заданием", "СНиП 2.05.07-91* табл. 45")
+    for k, i in enumerate(d.grades):
+        pm, g = abs(i) * 1000, t["grades"]
+        if "i_max" not in own and g["основные"] + 0.05 < pm <= g["особо трудные"] + 0.05:
+            tier = "трудных" if pm <= g["трудные"] + 0.05 else "особо трудных"
+            add("ЗАМЕЧАНИЕ", f"{pk(d.v[k][0])} – {pk(d.v[k + 1][0])}", f"Уклон {fmt(pm, 1)}‰ больше основного {g['основные']}‰: допустим только в {tier} условиях, обосновать", base)
+    for c in plan_curves:
+        r, where = num(c["R"], "радиус в плане"), f"{pk(c['a'])} – {pk(c['b'])}"
+        if "R_plan" not in own and t["min_by_speed"][str(p.speed)][0] <= r < b["R_plan"]:
+            add("ЗАМЕЧАНИЕ", where, f"Радиус в плане {r:g} м меньше основного {b['R_plan']} м, но не ниже минимума для {p.speed} км/ч: обосновать", base)
+        red = [v for q, v in t["grade_reduction"].items() if r <= float(q)]
+        if red:
+            m = max(2, int((c["b"] - c["a"]) / 2) + 1)
+            xs = [max(d.start, c["a"]) + (min(d.end, c["b"]) - max(d.start, c["a"])) * k / m for k in range(m + 1)]
+            pm = max((abs(d.z(v) - d.z(u)) / (v - u) for u, v in zip(xs, xs[1:]) if v > u), default=0) * 1000
+            lim = t["grade_4x2"] - max(red)
+            if pm > lim + 0.05:
+                add("ЗАМЕЧАНИЕ", where, f"Уклон до {fmt(pm, 1)}‰ на кривой R={r:g} м; для автомобилей 4×2 в трудных условиях {lim}‰, проверить по расчётному автомобилю", "СНиП 2.05.07-91* табл. 52, 53")
+    for c in d.curves:
+        key, lim = ("R_crest", b["R_crest"]) if c.crest else ("R_sag", max(b["R_sag"], rsag_main))
+        low = t["min_by_speed"][str(p.speed)][1 if c.crest else 3]
+        if c.r and key not in own and low <= c.r < lim:
+            add("ЗАМЕЧАНИЕ", pk(c.s), f"Радиус {'выпуклой' if c.crest else 'вогнутой'} кривой {c.r:g} м меньше основного {lim} м: обосновать", base)
+
+
 def check(p: Project) -> list[Finding]:
     n, d, F = p.norms, p.design, []
     imax, _, _, rplan, rplan_m, rcrest, rsag, rsag_m = n["table8_geometry"][str(p.speed)]
@@ -337,6 +372,13 @@ def check(p: Project) -> list[Finding]:
     imax, rplan = own.get("i_max", imax), own.get("R_plan", rplan)
     rcrest, rsag = own.get("R_crest", rcrest), own.get("R_sag", rsag)
     base = own.get("source", "СП РК 3.03-101 табл. 8")
+    ivv = p.category == IVV
+    if ivv:                                  # не ниже табл. 51 — обязательно, ниже табл. 50 — обосновать
+        t = n["industrial_IVv"]
+        rp, rc, rs, rs_hard = t["min_by_speed"][str(p.speed)]
+        imax, rplan = own.get("i_max", t["grades"]["особо трудные"]), own.get("R_plan", rp)
+        rcrest, rsag = own.get("R_crest", rc), own.get("R_sag", rs_hard)
+        base = own.get("source", "СНиП 2.05.07-91* табл. 50, 51")
     add = lambda *a: F.append(Finding(*a))
     pk = p.ch.format
     span = lambda a, b: f"{pk(a)} – {pk(b)}"
@@ -349,12 +391,16 @@ def check(p: Project) -> list[Finding]:
         add("НЕ ПРОВЕРЕНО", "нормы", f"Дорога промышленная: пределы условно взяты из табл. 8 СП 3.03-101 для {p.speed} км/ч. "
             "Внести пределы из СП РК 3.03-122 или задания в road.limits", "СП РК 3.03-122-2013")
 
+    if ivv:
+        add("НЕ ПРОВЕРЕНО", "нормы", "Пределы IV-в взяты из СНиП 2.05.07-91*; сверить с СП РК 3.03-122-2013", "СП РК 3.03-122-2013")
+        _check_ivv(p, t, rs, own, base, plan_curves, add)
+
     # уклоны
     for k, i in enumerate(d.grades):
         a, b, pm = d.v[k][0], d.v[k + 1][0], abs(i) * 1000
         if pm > imax + 0.05:
             add("НАРУШЕНИЕ", span(a, b), f"Уклон {fmt(pm, 1)}‰ больше допустимого {imax}‰ при {p.speed} км/ч", base)
-        for c in plan_curves:
+        for c in [] if ivv else plan_curves:
             r = num(c["R"], "радиус в плане")
             red = [v for rr, v in n["table10_grade_reduction"].items() if r <= float(rr)]
             if red and c["a"] < b and c["b"] > a and imax - max(red) + 0.05 < pm <= imax + 0.05:
@@ -371,6 +417,10 @@ def check(p: Project) -> list[Finding]:
         if dm < 0.05:
             continue
         kind, rmin = ("выпуклой", rcrest) if c.crest else ("вогнутой", rsag)
+        if not c.r and ivv:
+            if dm >= t["break_without_curve"]:
+                add("НАРУШЕНИЕ", pk(c.s), f"Перелом {fmt(dm, 1)}‰ без вертикальной кривой; она нужна от {t['break_without_curve']}‰", "СНиП 2.05.07-91* п. 5.45")
+            continue
         if not c.r:
             add("ЗАМЕЧАНИЕ", pk(c.s), f"Перелом {fmt(dm, 1)}‰ без вертикальной кривой. Порога, до которого это допустимо, "
                 "в разд. 5.2 СП нет: решение за инженером", "СП РК 3.03-101 разд. 5.2")
@@ -446,7 +496,7 @@ def check(p: Project) -> list[Finding]:
     # снегонезаносимость
     road = p.raw.get("road") or {}
     hs, drop = road.get("snow_height_5pct"), road.get("edge_drop")
-    if p.category == INDUSTRIAL:
+    if p.category in (INDUSTRIAL, IVV):
         add("НЕ ПРОВЕРЕНО", "вся трасса", "Снегонезаносимость: Δh для промышленной дороги не задан", "СП РК 3.03-122-2013")
     elif hs is None or drop is None:
         add("НЕ ПРОВЕРЕНО", "вся трасса", "Снегонезаносимость: нужны road.snow_height_5pct (hs, 5%) и road.edge_drop (бровка ниже оси, м)", "СП РК 3.03-101 п. 7.3.11")

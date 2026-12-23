@@ -194,3 +194,13 @@ def test_landxml_import(tmp_path):
     (tmp_path / "p.json").write_text(json.dumps(raw), encoding="utf-8")
     c = load_project(tmp_path / "p.json").design.curves[0]
     assert c.length == pytest.approx(100, abs=0.05) and c.crest
+
+
+def test_category_ivv(tmp_path):
+    v = [{"pk": 0, "z": 100}, {"pk": 10, "z": 146, "R": 2000}, {"pk": 20, "z": 146}]
+    p30 = flat(tmp_path, v, {"category": "4в", "design_speed": 30})
+    assert p30.category == "IV-в" and not hits(p30, "НАРУШЕНИЕ", "Радиус") and hits(p30, "ЗАМЕЧАНИЕ", "трудных")
+    p50 = flat(tmp_path, v, {"category": "IV-в", "design_speed": 50})
+    assert hits(p50, "НАРУШЕНИЕ", "2500") and hits(p50, "ЗАМЕЧАНИЕ", "подтвердить")
+    with pytest.raises(InputError):
+        flat(tmp_path, v, {"category": "IV-в", "design_speed": 100})
