@@ -65,7 +65,8 @@ def write_pdf(sheets, path):
     from ezdxf.addons.drawing.config import BackgroundPolicy, ColorPolicy, Configuration
     from ezdxf.addons.drawing.matplotlib import MatplotlibBackend
     from matplotlib.backends.backend_pdf import PdfPages
-    cfg = Configuration(background_policy=BackgroundPolicy.WHITE, color_policy=ColorPolicy.BLACK,
+    cfg = Configuration(background_policy=BackgroundPolicy.WHITE,
+                        color_policy=ColorPolicy.COLOR if sheets[0].color_pdf else ColorPolicy.BLACK,
                         min_lineweight=0.35, lineweight_scaling=72 / 25.4)  # мм -> пункты
     with PdfPages(path) as pdf:
         for sh in sheets:

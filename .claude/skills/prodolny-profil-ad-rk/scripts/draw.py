@@ -66,6 +66,8 @@ def spread(xs: list[float], gap: float, lo: float, hi: float) -> list[float]:
 
 
 class Sheet:
+    datum_step, org = 5, False
+
     def __init__(self, p: Project, a: float, b: float, no: int, total: int):
         self.p, self.a, self.b, self.no, self.total = p, a, b, no, total
         sc = p.raw.get("scales") or {}
@@ -75,6 +77,7 @@ class Sheet:
         self.ms = num(sc.get("soil", 100), "масштаб")
         self.rows = FORM5 if built else FORM6
         self.warnings: list[str] = []
+        self.color_pdf = False
         self.doc = ezdxf.new("R2010", setup=True)
         self.doc.header["$INSUNITS"] = 4
         self.doc.header["$LTSCALE"] = 8
@@ -108,6 +111,9 @@ class Sheet:
     def inside(self, s: float) -> bool:
         return self.a - 1e-6 <= s <= self.b + 1e-6
 
+    def soil_need(self, depth, z, low, mm):
+        return SOIL_GAP + depth * 1000 / self.ms + 8     # разрез может пройти и под самой низкой точкой земли
+
     # компоновка
     def layout(self):
         p, d = self.p, self.p.design
@@ -131,13 +137,14 @@ class Sheet:
                 low = min(low, num(q["z"], "коммуникация"))
         mm = 1000 / self.mv
         need = 8.0
-        for w in near:         # разрез может пройти и под самой низкой точкой земли
+        for w in near:
             depth = max([num(l["bottom"], "подошва слоя") for l in w.get("layers") or []] or [0])
-            need = max(need, SOIL_GAP + depth * 1000 / self.ms + 8)
-        self.datum = math.floor((low - need / mm) / 5) * 5
+            need = max(need, self.soil_need(depth, p.ground.z(w["s"]), low, mm))
+        self.datum = math.floor((low - need / mm) / self.datum_step) * self.datum_step
         body = (max(zs) - self.datum) * mm
+        self.zmax = max(zs)
         self.table_h = sum(r[2] for r in self.rows)
-        flags = 48 if any(self.inside(q["s"]) for k in ("structures", "utilities", "benchmarks", "plan_marks") for q in p.items(k)) else 22
+        flags = self.headroom() if self.org else 48 if any(self.inside(q["s"]) for k in ("structures", "utilities", "benchmarks", "plan_marks") for q in p.items(k)) else 22
         width = (self.b - self.a) * 1000 / self.mh
         need_h = 2 * FRAME + self.table_h + body + flags
         need_w = FRAME_L + SIDE + 5 + width + 3 + STAMP_W + FRAME
@@ -573,7 +580,7 @@ class Sheet:
                 self.text(f"{pk // 10} км", x + 2.8, yc, 2.2, al=TA.MIDDLE_LEFT)
         ym, t = y0 + 10.5, "ПП_План_трассы"
         pos = self.a
-        for q, a, b in self.clip("plan"):
+        for q, a, b in self.clip("plan", [q for q in p.items("plan") if "a" in q]):
             if a > pos + 0.01:
                 self.warnings.append(f"План: нет элемента между {ch.format(pos)} и {ch.format(a)}")
             xa, xb = self.x(a), self.x(b)
@@ -603,10 +610,12 @@ class Sheet:
 
 
 def sheets(p: Project) -> list[Sheet]:
-    d = p.design
+    d, cls, org = p.design, Sheet, p.raw.get("style", "gost") == "org"
+    if org:
+        from draw_org import OrgSheet as cls
     L = (p.raw.get("scales") or {}).get("sheet_length_m")
     if not L:
-        mh = (p.raw.get("scales") or {}).get("horizontal") or (2000 if (p.raw.get("road") or {}).get("territory") == "застроенная" else 5000)
+        mh = (p.raw.get("scales") or {}).get("horizontal") or (1000 if org else 2000 if (p.raw.get("road") or {}).get("territory") == "застроенная" else 5000)
         L = max(100, round(mh / 1000 * 1000 / 500) * 500)   # около метра чертежа
     cuts = [d.start]
     while d.end - cuts[-1] > L * 1.15:
@@ -616,4 +625,4 @@ def sheets(p: Project) -> list[Sheet]:
             raise InputError("sheet_length_m меньше пикета")
         cuts.append(nxt)
     cuts.append(d.end)
-    return [Sheet(p, a, b, k + 1, len(cuts) - 1) for k, (a, b) in enumerate(zip(cuts, cuts[1:]))]
+    return [cls(p, a, b, k + 1, len(cuts) - 1) for k, (a, b) in enumerate(zip(cuts, cuts[1:]))]

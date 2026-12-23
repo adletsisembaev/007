@@ -12,7 +12,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 NORMS_PATH = Path(__file__).resolve().parent.parent / "assets" / "norms_rk.json"
-CATEGORIES = ("I-а", "I-б", "II", "III", "IV", "V")
+INDUSTRIAL = "промышленная"     # подъезды к скважинам и площадкам: СП РК 3.03-122, таблиц в навыке нет
+CATEGORIES = ("I-а", "I-б", "II", "III", "IV", "V", INDUSTRIAL)
 TERRAINS = ("основные", "пересеченная", "горная")
 EPS = 1e-6
 
@@ -265,6 +266,8 @@ def load_project(path: str | Path) -> Project:
         raise InputError(f"road.terrain: нужно одно из {', '.join(TERRAINS)}")
     if road.get("territory", "незастроенная") not in ("незастроенная", "застроенная"):
         raise InputError("road.territory: «незастроенная» или «застроенная»")
+    if category == INDUSTRIAL and not road.get("design_speed"):
+        raise InputError("Для промышленной дороги укажите road.design_speed из задания")
     speed = road.get("design_speed") or norms["table3_design_speed"][category][TERRAINS.index(terrain)]
     if str(speed) not in norms["table8_geometry"]:
         raise InputError(f"road.design_speed {speed}: в таблице 8 СП такой скорости нет")
@@ -330,6 +333,10 @@ def check(p: Project) -> list[Finding]:
     mountain = p.terrain == "горная"
     if mountain:
         rplan, rsag = rplan_m, rsag_m
+    own = (p.raw.get("road") or {}).get("limits") or {}
+    imax, rplan = own.get("i_max", imax), own.get("R_plan", rplan)
+    rcrest, rsag = own.get("R_crest", rcrest), own.get("R_sag", rsag)
+    base = own.get("source", "СП РК 3.03-101 табл. 8")
     add = lambda *a: F.append(Finding(*a))
     pk = p.ch.format
     span = lambda a, b: f"{pk(a)} – {pk(b)}"
@@ -338,11 +345,15 @@ def check(p: Project) -> list[Finding]:
     if not n.get("edition_verified"):
         add("НЕ ПРОВЕРЕНО", "нормы", f"Таблицы взяты из редакции {n['edition']}; сверить с действующей", "СП РК 3.03-101-2013")
 
+    if p.category == INDUSTRIAL and not own:
+        add("НЕ ПРОВЕРЕНО", "нормы", f"Дорога промышленная: пределы условно взяты из табл. 8 СП 3.03-101 для {p.speed} км/ч. "
+            "Внести пределы из СП РК 3.03-122 или задания в road.limits", "СП РК 3.03-122-2013")
+
     # уклоны
     for k, i in enumerate(d.grades):
         a, b, pm = d.v[k][0], d.v[k + 1][0], abs(i) * 1000
         if pm > imax + 0.05:
-            add("НАРУШЕНИЕ", span(a, b), f"Уклон {fmt(pm, 1)}‰ больше допустимого {imax}‰ при {p.speed} км/ч", "СП РК 3.03-101 табл. 8")
+            add("НАРУШЕНИЕ", span(a, b), f"Уклон {fmt(pm, 1)}‰ больше допустимого {imax}‰ при {p.speed} км/ч", base)
         for c in plan_curves:
             r = num(c["R"], "радиус в плане")
             red = [v for rr, v in n["table10_grade_reduction"].items() if r <= float(rr)]
@@ -352,7 +363,7 @@ def check(p: Project) -> list[Finding]:
 
     for c in plan_curves:
         if num(c["R"], "радиус в плане") < rplan:
-            add("НАРУШЕНИЕ", span(c["a"], c["b"]), f"Радиус в плане {c['R']} м меньше {rplan} м", "СП РК 3.03-101 табл. 8")
+            add("НАРУШЕНИЕ", span(c["a"], c["b"]), f"Радиус в плане {c['R']} м меньше {rplan} м", base)
 
     # вертикальные кривые
     for c in d.curves:
@@ -365,9 +376,12 @@ def check(p: Project) -> list[Finding]:
                 "в разд. 5.2 СП нет: решение за инженером", "СП РК 3.03-101 разд. 5.2")
             continue
         if c.r < rmin:
-            add("НАРУШЕНИЕ", pk(c.s), f"Радиус {kind} кривой {c.r:g} м меньше {rmin} м при {p.speed} км/ч", "СП РК 3.03-101 табл. 8")
+            add("НАРУШЕНИЕ", pk(c.s), f"Радиус {kind} кривой {c.r:g} м меньше {rmin} м при {p.speed} км/ч", base)
         if c.start < d.start - 0.005 or c.end > d.end + 0.005:
             add("НАРУШЕНИЕ", pk(c.s), f"Кривая R={c.r:g} (T={fmt(c.tangent)}) выходит за границы трассы", "геометрия")
+    turns = [q for q in p.items("plan") if q.get("type") == "угол"]
+    for q in turns:
+        add("ЗАМЕЧАНИЕ", pk(q["s"]), f"Угол поворота {q.get('angle', '')} без кривой в плане", base)
     for c1, c2 in zip(d.curves, d.curves[1:]):
         if c1.end > c2.start + 0.005:
             add("НАРУШЕНИЕ", span(c1.s, c2.s), f"Соседние вертикальные кривые перекрываются на {fmt(c1.end - c2.start)} м", "геометрия")
@@ -432,7 +446,9 @@ def check(p: Project) -> list[Finding]:
     # снегонезаносимость
     road = p.raw.get("road") or {}
     hs, drop = road.get("snow_height_5pct"), road.get("edge_drop")
-    if hs is None or drop is None:
+    if p.category == INDUSTRIAL:
+        add("НЕ ПРОВЕРЕНО", "вся трасса", "Снегонезаносимость: Δh для промышленной дороги не задан", "СП РК 3.03-122-2013")
+    elif hs is None or drop is None:
         add("НЕ ПРОВЕРЕНО", "вся трасса", "Снегонезаносимость: нужны road.snow_height_5pct (hs, 5%) и road.edge_drop (бровка ниже оси, м)", "СП РК 3.03-101 п. 7.3.11")
     else:
         hs, drop = num(hs, "snow_height_5pct"), num(drop, "edge_drop")

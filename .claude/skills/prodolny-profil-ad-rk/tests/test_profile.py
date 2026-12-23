@@ -149,3 +149,48 @@ def test_drawing_multisheet(tmp_path):
         assert not doc.audit().has_errors
         for e in sh.m.query("LWPOLYLINE"):
             assert all(-0.1 <= x <= sh.W + 0.1 and -0.1 <= y <= sh.H + 0.1 for x, y, *_ in e.get_points())
+
+
+# --- стиль организации, промышленные дороги, LandXML ---
+
+def test_org_style_sheet(tmp_path):
+    import draw_org
+    assert sum(r[2] for r in draw_org.ROWS_FULL) == 175 and sum(r[2] for r in draw_org.ROWS_SHORT) == 115
+    p = make(tmp_path, style="org", scales={"sheet_length_m": 800}, soil_extrapolate=True)
+    for sh in draw.sheets(p):
+        doc = sh.draw()
+        assert isinstance(sh, draw_org.OrgSheet) and not doc.audit().has_errors
+        assert not [e for e in sh.m if e.dxf.layer.startswith("ПП_") and "Рамка" not in e.dxf.layer]
+        assert not [t.dxf.text for t in sh.m.query("TEXT") if __import__("re").search(r"\d,\d", t.dxf.text)]
+        for e in sh.m.query("LWPOLYLINE"):
+            assert all(-0.1 <= x <= sh.W + 0.1 and -0.1 <= y <= sh.H + 0.1 for x, y, *_ in e.get_points())
+
+
+def test_industrial_road_limits(tmp_path):
+    v = [{"pk": 0, "z": 100}, {"pk": 10, "z": 120, "R": 2000}, {"pk": 20, "z": 100}]
+    with pytest.raises(InputError):
+        flat(tmp_path, v, {"category": "промышленная"})
+    p = flat(tmp_path, v, {"category": "промышленная", "design_speed": 30})
+    assert hits(p, "НЕ ПРОВЕРЕНО", "промышленная") and not hits(p, "НАРУШЕНИЕ", "Радиус")
+    p = flat(tmp_path, v, {"category": "промышленная", "design_speed": 30, "limits": {"R_crest": 2500, "source": "ТЗ"}})
+    assert [f.clause for f in hits(p, "НАРУШЕНИЕ", "Радиус")] == ["ТЗ"]
+
+
+def test_landxml_import(tmp_path):
+    import subprocess
+    K = 100 * 3.141592653589793 / 2
+    (tmp_path / "a.xml").write_text(f"""<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2"><Alignments><Alignment name="A" length="{400 + K}" staStart="0">
+<CoordGeom><Line length="200"><Start>0 0</Start><End>200 0</End></Line>
+<Curve rot="cw" radius="100" length="{K}" delta="90"><Start>200 0</Start><Center>200 100</Center><End>300 100</End></Curve>
+<Line length="200"><Start>300 100</Start><End>300 300</End></Line></CoordGeom>
+<Profile name="P"><ProfSurf name="EG"><PntList2D>0 100 300 103 {400 + K} 101</PntList2D></ProfSurf>
+<ProfAlign name="FG"><PVI>0 101</PVI><ParaCurve length="100">250 106</ParaCurve><PVI>{400 + K} 101</PVI></ProfAlign></Profile>
+</Alignment></Alignments></LandXML>""", encoding="utf-8")
+    subprocess.run([sys.executable, str(ROOT / "scripts/from_landxml.py"), str(tmp_path / "a.xml"), "-o", str(tmp_path / "p.json")], check=True)
+    raw = json.loads((tmp_path / "p.json").read_text(encoding="utf-8"))
+    assert [q["type"] for q in raw["plan"]] == ["прямая", "кривая", "прямая"]
+    assert raw["plan"][1]["turn"] == "право" and raw["plan"][1]["angle"].startswith("90°") and raw["plan"][2]["azimuth"] == "СВ 90°00'00\""
+    raw["road"]["category"] = "IV"
+    (tmp_path / "p.json").write_text(json.dumps(raw), encoding="utf-8")
+    c = load_project(tmp_path / "p.json").design.curves[0]
+    assert c.length == pytest.approx(100, abs=0.05) and c.crest
