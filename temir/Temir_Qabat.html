@@ -19,7 +19,8 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#e9e6e3}
 .stage{position:relative;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #sheets,#mask{position:absolute;inset:0;background:var(--soft);overflow:auto;padding:4px 18px 20px}#sheets canvas{width:100%;display:block;border:1px solid var(--line)}
 #mask{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px}#mask h3{margin:10px 0 0}#mcw{min-height:220px;position:relative}#mc{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;touch-action:none;cursor:crosshair;border-radius:6px}.mt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.mt label{display:flex;gap:8px;align-items:center;white-space:nowrap}.mt .go{width:auto}.mt .row>button{flex:none;padding:0 14px}
-.f.w input[type=text]{width:100%;text-align:left;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}#oadd,#oupd,#ofile{width:100%;margin-top:8px}.ob{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;margin-top:12px;font-weight:600}.oi{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:8px}.oi.on{background:#e3efec;border-radius:8px;padding:10px}.oi label{display:grid;gap:3px;font-size:14px;flex:1}.oi input{width:100%}#osay{color:var(--teal)}
+.src4{flex-wrap:wrap}.src4>button{flex:1 1 45%}.wide{width:100%;margin:8px 0}#aiP{width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line)}#aiS{min-height:20px}
+.f.w input[type=password],.f.w input[type=text]{width:100%;text-align:left;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}#oadd,#oupd,#ofile{width:100%;margin-top:8px}.ob{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;margin-top:12px;font-weight:600}.oi{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:8px}.oi.on{background:#e3efec;border-radius:8px;padding:10px}.oi label{display:grid;gap:3px;font-size:14px;flex:1}.oi input{width:100%}#osay{color:var(--teal)}
 .lang{float:right;display:flex;gap:4px}.lang button{min-height:36px;padding:0 10px;font-size:14px}
 #rodv{position:absolute;inset:0;background:var(--soft);padding:10px 18px 14px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:4px}#rodv .mt label{flex:1 1 200px}#rcw{position:relative;min-height:200px;border:1px solid var(--line)}#rc{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}#rsay{color:var(--teal);display:block;height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#rodv .mt .row{flex-wrap:wrap}.bar .row{flex-wrap:wrap}@media(max-width:860px){#rsay{height:38px;white-space:normal}main{height:auto!important;grid-template-rows:auto 64dvh auto}}
 #warn .ok{background:#e3efec}#warn .bad{background:#fbdcd8}.pn{min-height:30px;padding:0 9px;margin:2px 0;font-size:14px}#price{background:#fbe9e6;border-radius:10px;padding:12px;margin:12px 0}#price .big{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.ln{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}.ln span:last-child{flex:none}
@@ -28,12 +29,15 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#e9e6e3}
 @media(max-width:860px){body{display:block;height:auto}main{height:78dvh;position:relative}aside{border:0;overflow:visible}}
 </style></head><body>
 <aside><span class="lang" role="group" aria-label="Тіл / Язык" translate="no"><button type="button" data-lang="kk" aria-pressed="false">Қаз</button><button type="button" data-lang="ru" aria-pressed="true">Рус</button></span><h1>Темір Қабат</h1><p class="s">3D-фигура из слоёв металла для лазера</p>
-<h2>1. Вещь</h2><div class="row"><button data-src="photo" aria-pressed="false">Из фото</button><button data-src="file" aria-pressed="false">Готовая 3D</button><button data-src="ex" aria-pressed="true">Пример</button></div>
+<h2>1. Вещь</h2><div class="row src4"><button data-src="ai" aria-pressed="false">ИИ из фото</button><button data-src="photo" aria-pressed="false">По контуру</button><button data-src="file" aria-pressed="false">Готовая 3D</button><button data-src="ex" aria-pressed="true">Пример</button></div>
 <div class="src" id="src-ex"><div class="row" style="margin-top:10px"><button data-ex="horse">Лошадь</button><button data-ex="car">Машина</button></div></div>
-<div class="src" id="src-file" hidden><p class="s">Файл OBJ, STL или GLB. Можно перетащить в окно.</p><button class="go" onclick="file.click()">Открыть 3D-модель</button><input type="file" id="file" accept=".obj,.stl,.glb" hidden></div>
+<div class="src" id="src-ai" hidden><p class="s">Самый похожий результат. ИИ в интернете сам достроит колёса, стёкла и заднюю сторону. Лучше всего фото спереди и немного сбоку, чтобы было видно две стороны.</p><button id="aiPick" class="wide">Выбрать фото</button><input type="file" id="aiF" accept="image/*" hidden><img id="aiP" alt="" hidden><div class="f w"><label for="aiQ">Качество</label><select id="aiQ"><option value="pro">Точнее, около 0,4 $</option><option value="fast">Быстрее, около 0,2 $</option></select></div><button class="go" id="aiGo" disabled>Сделать 3D через интернет</button><p class="s" id="aiS" role="status"></p><button id="aiStop" class="wide" hidden>Остановить</button><button id="aiBack" class="wide" hidden>Забрать готовую модель</button><p class="s">Фото уйдёт на сервер fal.ai. Без интернета работает «По контуру».</p>
+<details id="aiKeyD"><summary>Ключ сервиса fal.ai</summary><p class="s">Это платный сервис. Зарегистрируйтесь на fal.ai, пополните счёт, создайте ключ (Key) и вставьте сюда. Цену смотрите на сайте.</p><div class="f w"><input type="password" id="aiKey" autocomplete="off" aria-label="Ключ сервиса fal.ai"></div><a class="ob" href="https://fal.ai/dashboard/keys" target="_blank" rel="noopener">Открыть страницу ключей</a><p class="s">Ключ хранится только в этом браузере и не попадает в копию заказов. Никому его не показывайте.</p></details>
+<details><summary>Нет ключа? Есть и другой путь</summary><p class="s">Сделайте модель на любом сайте «фото в 3D», скачайте файл GLB и откройте его в «Готовая 3D».</p></details></div>
+<div class="src" id="src-file" hidden><p class="s">Файл OBJ, STL или GLB. Можно перетащить в окно.</p><button class="go" onclick="file.click()">Открыть 3D-модель</button><input type="file" id="file" accept=".obj,.stl,.glb" hidden><form id="find"><div class="f w"><label for="findQ">Или найдите готовую модель в интернете</label><input type="text" id="findQ" placeholder="Например: toyota camry"></div><button class="wide">Найти</button><p class="s">Лучше писать по-английски. Проверьте, разрешает ли автор продавать изделия по его модели.</p></form></div>
 <div class="src" id="src-photo" hidden><p class="s">Снимайте прямо, без наклона, лучше издалека. Нос вещи на фото сбоку и сверху справа.</p>
 <div class="ph"><button data-ph="side"><b>Сбоку</b><i></i></button><button data-del="side" aria-label="Убрать фото сбоку">✕</button></div><div class="ph"><button data-ph="front"><b>Спереди</b><i></i></button><button data-del="front" aria-label="Убрать фото спереди">✕</button></div><div class="ph"><button data-ph="top"><b>Сверху</b><i></i></button><button data-del="top" aria-label="Убрать фото сверху">✕</button></div><input type="file" id="pf" accept="image/*" hidden>
-<div class="f w"><label for="shape">Форма вещи</label><select id="shape"><option value="round">Округлая (животное, ваза)</option><option value="box">Коробкой (машина, техника)</option></select></div>
+<div class="f w"><label for="shape">Форма вещи</label><select id="shape"><option value="round">Округлая (животное, ваза)</option><option value="car">Машина с колёсами</option><option value="box">Коробкой (техника, дом)</option></select></div><label id="winL" hidden><input type="checkbox" id="win" checked> Сделать окна</label>
 <div class="f"><label for="wide">Ширина, % от длины<br><small>0 = подобрать; нужна, если фото одно</small></label><input type="number" id="wide" value="0" min="0" max="200"></div><button class="go" id="build">Построить 3D</button></div>
 <h2>2. Размер и металл</h2>
 <div class="f"><label for="size">Самая длинная сторона, мм</label><input class="calc" type="number" id="size" value="1000" min="50" max="10000"></div><p class="s" id="dims"></p>
@@ -51,7 +55,7 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#e9e6e3}
 <a class="ob" href="Temir_Oyu.html" target="temir-oyu">КП и лист для цеха в Темір Ою</a><p class="s">Файлы Temir_Oyu.html и Temir_Qabat.html держите в одной папке.</p>
 <details><summary>Заказ не виден в Темір Ою?</summary><p class="s">Некоторые браузеры не дают двум файлам общую память. Сохраните заказ в файл и загрузите его в Темір Ою: «Мои заказы», «Загрузить из файла».</p><button id="ofile">Сохранить заказ в файл</button></details></section></aside>
 <main><div class="bar"><div class="row"><button data-view="layers" aria-pressed="true">Слои</button><button data-view="body" aria-pressed="false">3D-модель</button><button data-view="rods" aria-pressed="false">Шпильки</button><button data-view="sheets" aria-pressed="false">Листы</button></div></div>
-<div class="stage"><canvas id="gl" aria-label="Фигура из слоёв, вращается мышью"></canvas><div id="sheets" hidden></div><div id="rodv" hidden><div class="mt"><label>Слой <input type="range" id="rl" min="1" max="10" value="1"><span id="rlT"></span></label><div class="row"><button data-rt="0" aria-pressed="true">Обычная</button><button data-rt="1" aria-pressed="false">Тонкая</button></div><div class="row"><button id="rall">Весь слой</button><button id="rundo">Отменить</button><button id="rauto">Расставить автоматически</button></div></div><p class="s">Щёлкните по детали, чтобы поставить шпильку, или по шпильке, чтобы убрать. Красный пунктир: слой ниже, зелёный: слой выше. <b id="rsay" role="status"></b></p><div id="rcw"><canvas id="rc" aria-label="Слой со шпильками"></canvas></div></div><div id="mask" hidden><h3 id="mh"></h3><div class="mt"><div class="row"><button data-tool="lasso" aria-pressed="true">Обвести</button><button data-tool="add" aria-pressed="false">Добавить</button><button data-tool="del" aria-pressed="false">Стереть</button></div><label>Убрать фон <input type="range" id="tol" min="0" max="120" value="28"></label><label>Кисть <input type="range" id="br" min="2" max="40" value="10"></label><button id="mreset">Сначала</button><button class="go" id="build2">Построить 3D</button><small style="flex-basis:100%">Светлым остаётся вещь, тёмным фон. Если фон сложный, обведите вещь мышью или точками по контуру.</small></div><div id="mcw"><canvas id="mc"></canvas></div></div><div id="busy" role="status" hidden></div></div>
+<div class="stage"><canvas id="gl" aria-label="Фигура из слоёв, вращается мышью"></canvas><div id="sheets" hidden></div><div id="rodv" hidden><div class="mt"><label>Слой <input type="range" id="rl" min="1" max="10" value="1"><span id="rlT"></span></label><div class="row"><button data-rt="0" aria-pressed="true">Обычная</button><button data-rt="1" aria-pressed="false">Тонкая</button></div><div class="row"><button id="rall">Весь слой</button><button id="rundo">Отменить</button><button id="rauto">Расставить автоматически</button></div></div><p class="s">Щёлкните по детали, чтобы поставить шпильку, или по шпильке, чтобы убрать. Красный пунктир: слой ниже, зелёный: слой выше. <b id="rsay" role="status"></b></p><div id="rcw"><canvas id="rc" aria-label="Слой со шпильками"></canvas></div></div><div id="mask" hidden><h3 id="mh"></h3><div class="mt"><div class="row"><button data-tool="lasso" aria-pressed="true">Обвести</button><button data-tool="add" aria-pressed="false">Добавить</button><button data-tool="del" aria-pressed="false">Стереть</button><button data-tool="wheel" id="wtool" aria-pressed="false" hidden>Колёса</button></div><label>Убрать фон <input type="range" id="tol" min="0" max="120" value="28"></label><label>Кисть <input type="range" id="br" min="2" max="40" value="10"></label><button id="mreset">Сначала</button><button class="go" id="build2">Построить 3D</button><small style="flex-basis:100%">Светлым остаётся вещь, тёмным фон. Если фон сложный, обведите вещь мышью или точками по контуру.</small><small id="whelp" style="flex-basis:100%" hidden>Колёса: тяните за середину или за край. Щелчок по пустому месту добавит колесо, щелчок по середине уберёт.</small></div><div id="mcw"><canvas id="mc"></canvas></div></div><div id="busy" role="status" hidden></div></div>
 <div class="bar"><label>Собрано слоёв <input type="range" id="upto" min="1" max="10" value="10"><span id="uptoT"></span></label><label>Раздвинуть <input type="range" id="ex" min="0" max="100" value="0"></label></div></main>
 <script>
 (()=>{const KK=String.raw`
@@ -291,6 +295,49 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#e9e6e3}
 Копия: {}. Большие фигуры не вошли, их осталось: {}.|Көшірме: {}. Үлкен мүсіндер сыймады, қалғаны: {}.
 Сварить|Дәнекерлеу
 сварить|дәнекерлеу
+ИИ из фото|Фотодан ЖИ
+По контуру|Контур бойынша
+Самый похожий результат. ИИ в интернете сам достроит колёса, стёкла и заднюю сторону. Лучше всего фото спереди и немного сбоку, чтобы было видно две стороны.|Ең ұқсас нәтиже. Интернеттегі ЖИ дөңгелекті, әйнекті және артқы жағын өзі салып береді. Алдынан сәл бүйірлеп түсірілген, екі жағы көрінетін фото жақсы.
+Выбрать фото|Фото таңдау
+Качество|Сапасы
+Точнее, около 0,4 $|Дәлірек, шамамен 0,4 $
+Быстрее, около 0,2 $|Тезірек, шамамен 0,2 $
+Сделать 3D через интернет|Интернет арқылы 3D жасау
+Остановить|Тоқтату
+Забрать готовую модель|Дайын модельді алу
+Ключ сервиса fal.ai|fal.ai сервисінің кілті
+Это платный сервис. Зарегистрируйтесь на fal.ai, пополните счёт, создайте ключ (Key) и вставьте сюда. Цену смотрите на сайте.|Бұл ақылы сервис. fal.ai сайтына тіркеліп, шотты толтырыңыз, кілт (Key) жасап, осында қойыңыз. Бағасын сайттан қараңыз.
+Ключ хранится только в этом браузере и не попадает в копию заказов. Никому его не показывайте.|Кілт тек осы браузерде сақталады, тапсырыстар көшірмесіне түспейді. Оны ешкімге көрсетпеңіз.
+Открыть страницу ключей|Кілттер бетін ашу
+Фото уйдёт на сервер fal.ai. Без интернета работает «По контуру».|Фото fal.ai серверіне жіберіледі. Интернетсіз «Контур бойынша» жұмыс істейді.
+Нет ключа? Есть и другой путь|Кілт жоқ па? Басқа жолы бар
+Сделайте модель на любом сайте «фото в 3D», скачайте файл GLB и откройте его в «Готовая 3D».|Кез келген «фотодан 3D» сайтында модель жасап, GLB файлын жүктеп, «Дайын 3D» бөлімінде ашыңыз.
+Или найдите готовую модель в интернете|Немесе интернеттен дайын модель табыңыз
+Например: toyota camry|Мысалы: toyota camry
+Найти|Іздеу
+Лучше писать по-английски. Проверьте, разрешает ли автор продавать изделия по его модели.|Ағылшынша жазған дұрыс. Автор өз моделі бойынша бұйым сатуға рұқсат бере ме, тексеріңіз.
+Машина с колёсами|Дөңгелегі бар көлік
+Коробкой (техника, дом)|Қорап тәрізді (техника, үй)
+Сделать окна|Терезе жасау
+Колёса|Дөңгелектер
+Колёса: тяните за середину или за край. Щелчок по пустому месту добавит колесо, щелчок по середине уберёт.|Дөңгелек: ортасынан не шетінен тартыңыз. Бос жерді бассаңыз қосылады, ортасын бассаңыз алынады.
+Отправляю фото…|Фото жіберілуде…
+Жду очередь, {} с. Страницу не закрывайте.|Кезек күтілуде, {} с. Бетті жаппаңыз.
+ИИ строит модель, {} с. Обычно несколько минут.|ЖИ модель салуда, {} с. Әдетте бірнеше минут.
+Скачиваю модель…|Модель жүктелуде…
+Модель готова. Если она стоит боком, поверните её в разделе «Лист, шпильки, поворот».|Модель дайын. Бүйірлеп тұрса, «Табақ, шпилькалар, бұру» бөлімінде бұрыңыз.
+Модель скачалась, но не открылась.|Модель жүктелді, бірақ ашылмады.
+Остановлено. Если фото уже ушло, модель можно забрать кнопкой ниже.|Тоқтатылды. Фото жіберіліп қойса, модельді төмендегі батырмамен алуға болады.
+Сначала вставьте ключ fal.ai.|Алдымен fal.ai кілтін қойыңыз.
+Нет связи с сервисом. Проверьте интернет и попробуйте ещё раз.|Сервиспен байланыс жоқ. Интернетті тексеріп, қайта көріңіз.
+Ключ не подошёл. Скопируйте его ещё раз с сайта fal.ai.|Кілт жарамады. Оны fal.ai сайтынан қайта көшіріңіз.
+На счёте fal.ai закончились деньги. Пополните его на сайте.|fal.ai шотында ақша бітті. Сайтта толтырыңыз.
+Сервис не принял фото. Нужна одна вещь целиком на простом фоне.|Сервис фотоны қабылдамады. Қарапайым фонда бір зат толық көрінуі керек.
+Сервис ответил ошибкой {}. Попробуйте позже.|Сервис {} қатесін берді. Кейінірек көріңіз.
+Сервис не прислал модель. Попробуйте другое фото.|Сервис модель жібермеді. Басқа фото қойып көріңіз.
+Сервис прислал неверный адрес.|Сервис қате мекенжай жіберді.
+Модель готова, но не скачалась. Нажмите «Забрать готовую модель».|Модель дайын, бірақ жүктелмеді. «Дайын модельді алу» батырмасын басыңыз.
+Фото слишком маленькое. Нужно хотя бы 500 точек по ширине.|Фото тым кішкентай. Ені кемінде 500 нүкте болуы керек.
 `;
 // ===== Язык: русский и казахский =====
 // Перевод идёт поверх готовых надписей: словарь фраз, шаблоны с {} и части фраз. \uE000…\uE001 — текст человека, его не трогаем
@@ -4658,7 +4705,7 @@ function qh(n, t) {
       w.filter((N) => N.length > 2),
       t.fill,
     )
-      .map((N) => ({ o: xd(N.o, 0.12), h: N.h.map((O) => xd(O, 0.12)).filter((O) => O.length > 2 && Math.abs(Di(O)) > 4) }))
+      .map((N) => ({ o: xd(N.o, 0.12), h: N.h.map((O) => xd(O, 0.12)).filter((O) => O.length > 2 && Math.abs(Di(O)) > 12) }))
       .filter((N) => N.o.length > 2);
     F.sort((N, O) => Math.abs(Di(O.o)) - Math.abs(Di(N.o)));
     let L = 0;
@@ -5205,10 +5252,11 @@ var rs = new on();
 as.add(rs);
 var su = new Le(new na(1, 64), new An({ color: "#dcd7d3" }));
 as.add(su);
-var vv = new zn({ color: "#b9653f", metalness: 0.35, roughness: 0.48, side: nn }),
+var vv = new zn({ color: "#b9653f", metalness: 0.15, roughness: 0.6, side: nn }),
   Mv = new zn({ color: "#d11f3a", roughness: 0.6, side: nn }),
   Sv = new zn({ color: "#7c848a", metalness: 0.6, roughness: 0.35 }),
   bv = new zn({ color: "#c9c3bd", roughness: 0.7, side: nn }),
+  q_ln = new ci({ color: "#5a2413", transparent: !0, opacity: 0.55 }),
   kr = "layers",
   Ks = !0;
 iu.addEventListener("change", () => (Ks = !0));
@@ -5276,6 +5324,7 @@ function Fr() {
       let _ = new sa(g, { depth: Xt.t, bevelEnabled: !1, curveSegments: 5 }),
         v = new Le(_, p.rods.length || p.tab ? vv : Mv);
       (v.applyMatrix4(u), v.position.copy(h([0, 0], d(p.s) - (s * Xt.t) / 2)), rs.add(v));
+      { let P = [], z = Xt.t + 0.05; for (let S of [p.o, ...p.h]) S.forEach((M, k) => { let q = S[(k + 1) % S.length]; for (let e of [-0.05, z]) P.push(M[0], M[1], e, q[0], q[1], e); }); let l = new Ue(); l.setAttribute("position", new xe(P, 3)); let L = new $i(l, q_ln); L.applyMatrix4(u); L.position.copy(v.position); rs.add(L); }
     }
     if (Xt.base) {
       let B = Xt.base, g = new Ar(B.o.map((S) => new ft(...S)));
@@ -5394,28 +5443,28 @@ yn("[data-src]").forEach(
       (Hr("[data-src]", n), yn(".src").forEach((t) => (t.hidden = t.id !== "src-" + n.dataset.src)));
     }),
 );
-async function ru(n, t, e) {
+async function ru(n, t, e, solid) {
   (resetOwn(),
     (edF = null),
     (kt("#oname").value = tT({ loshad: "Лошадь", mashina: "Машина" }[t] || t)),
     oUI(),
     (Zs = n),
     (Br = t),
-    (kt("#fill").checked = Vh(n) > 0),
+    (kt("#fill").checked = Vh(n) > (solid ? n.F.length * 0.005 : 0)),
     e !== void 0 && ((La = e), Hr("[data-ax]", kt(`[data-ax="${e}"]`))),
     (!kt("#sheets").hidden || !kt("#mask").hidden || !kt("#rodv").hidden) && $s("layers"),
     await Vr(!0),
-    kt("#fill").checked && Xt && Da("Модель не замкнута, поэтому пустоты внутри заполнены. Проверьте слои."));
+    !solid && kt("#fill").checked && Xt && Da("Модель не замкнута, поэтому пустоты внутри заполнены. Проверьте слои."));
 }
 yn("[data-ex]").forEach(
   (n) =>
     (n.onclick = async () => {
       let t = n.dataset.ex === "horse",
-        e = await zr("Строю модель…", () => Yh(n.dataset.ex));
-      ((kt("#size").value = t ? 1e3 : 600), (kt("#gap").value = t ? 12 : 6), ru(e, t ? "loshad" : "mashina", t ? 2 : 0));
+        e = await zr("Строю модель…", () => (t ? Yh("horse") : sampleCar()));
+      ((kt("#size").value = t ? 1e3 : 600), (kt("#gap").value = t ? 12 : 3), ru(e, t ? "loshad" : "mashina", t ? 2 : 1));
     }),
 );
-async function Rd(n) {
+async function Rd(n, ai) {
   let t = await zr("Читаю модель…", async () => {
     let e = n.name.split(".").pop().toLowerCase(),
       i = await n.arrayBuffer(),
@@ -5435,7 +5484,7 @@ async function Rd(n) {
     else if (e === "obj") a(new Aa().parse(new TextDecoder().decode(i)));
     else if (e === "glb")
       try {
-        a((await new Sa().parseAsync(i, "")).scene);
+        a((await new Sa().parseAsync(glbShape(i), "")).scene);
       } catch {
         throw Error("Этот GLB сжат или повреждён. Сохраните модель как OBJ или STL.");
       }
@@ -5449,9 +5498,10 @@ async function Rd(n) {
         let d = h[u + 1];
         ((h[u + 1] = -h[u + 2]), (h[u + 2] = d));
       }
-    return kh(h);
+    return ai ? alignMesh(kh(h)) : kh(h);
   });
-  t && ru(t, n.name.replace(/\.[^.]+$/, ""));
+  t && (ai && fineGap(), await ru(t, n.name.replace(/\.[^.]+$/, ""), ai ? 1 : void 0, ai));
+  return t;
 }
 kt("#file").onchange = (n) => {
   let t = n.target.files[0];
@@ -5480,8 +5530,8 @@ async function Ld(n, t) {
     (c.drawImage(e, 0, 0, s, o),
       (Ne[t] = { w: s, h: o, img: a, px: c.getImageData(0, 0, s, o).data, tol: 28, pts: [], closed: !1, d: null }),
       t === "side" && (Br = n.name.replace(/\.[^.]+$/, "")),
-      Oa(t),
-      Nd(t));
+      Oa(t), t === "side" && !kt("#shape").dataset.own && autoWheels() && (kt("#shape").value = "car"),
+      Nd(t), carUI());
   });
 }
 function Oa(n) {
@@ -5495,7 +5545,7 @@ function Oa(n) {
     e = new Uint8Array(t.w * t.h);
     for (let a = 0; a < e.length; a++) e[a] = o[4 * a + 3] > 127 ? 1 : 0;
   }
-  ((t.d = tu(t.px, t.w, t.h, t.tol, e)), ou());
+  ((t.d = tu(t.px, t.w, t.h, t.tol, e)), n === "side" && autoWheels(), ou());
 }
 function ou() {
   for (let n in Ne) {
@@ -5538,6 +5588,7 @@ function os() {
         n.pts.forEach((i, s) => {
           (hn.beginPath(), hn.arc(...i, s ? 3 : 7, 0, 7), hn.fill());
         }))));
+  drawWheels();
 }
 var Od = (n) => {
   let t = Pe.getBoundingClientRect();
@@ -5564,6 +5615,7 @@ Pe.onpointerdown = (n) => {
   Pe.setPointerCapture(n.pointerId);
   let t = Ne[xn],
     e = Od(n);
+  if (Js === "wheel" && wheelsOn()) return wheelDown(e), os();
   if (Js === "lasso") {
     if (
       (t.closed && ((t.pts = []), (t.closed = !1)),
@@ -5575,6 +5627,7 @@ Pe.onpointerdown = (n) => {
   os();
 };
 Pe.onpointermove = (n) => {
+  if (whD) return wheelMove(Od(n));
   if (!Pe._d) return;
   let t = Ne[xn],
     e = Od(n);
@@ -5584,6 +5637,8 @@ Pe.onpointermove = (n) => {
   } else (Ud(e, Js === "add" ? 1 : 0), os());
 };
 Pe.onpointerup = Pe.onpointercancel = () => {
+  if (whD) return wheelUp();
+  if (Pe._d && Js !== "lasso" && xn === "side") autoWheels(), os();
   ((Pe._d = !1), (Na = null), Js === "lasso" && Pe._f > 8 && Fd(), (Pe._f = 0));
 };
 yn("[data-tool]").forEach(
@@ -5603,7 +5658,7 @@ yn("[data-ph]").forEach(
   (n) =>
     (n.onclick = () => {
       let t = n.dataset.ph;
-      Ne[t] ? Nd(t) : ((kt("#pf").dataset.k = t), kt("#pf").click());
+      Ne[t] ? (Nd(t), carUI()) : ((kt("#pf").dataset.k = t), kt("#pf").click());
     }),
 );
 kt("#pf").onchange = (n) => {
@@ -5620,10 +5675,91 @@ kt("#build").onclick = kt("#build2").onclick = async () => {
   if (!Ne.side) return Da("Сначала добавьте фото сбоку.", !0);
   let n = await zr("Строю 3D из фото…", () => {
     let t = (e) => e && { d: Ra(e.d, e.w, e.h), w: e.w, h: e.h };
+    if (isCar()) return carFromPhoto({ side: t(Ne.side), front: t(Ne.front), top: t(Ne.top), width: gi("wide") / 100, windows: kt("#win").checked, wheels: Ne.side.wh || [] });
     return Wh({ side: t(Ne.side), front: t(Ne.front), top: t(Ne.top), round: kt("#shape").value === "round", width: gi("wide") / 100 });
   });
-  n && ru(n, Br);
+  n && (isCar() && fineGap(), ru(n, Br, isCar() ? 1 : void 0));
 };
+
+// мелкие детали видны только при частых слоях; свой зазор пользователя не трогаем
+kt("#gap").addEventListener("input", () => (kt("#gap").dataset.own = 1));
+const fineGap = () => { if (!kt("#gap").dataset.own && gi("gap") > 3) kt("#gap").value = 3; };
+// ===== Машина: кузов, арки, окна и отдельные колёса по фото сбоку =====
+const q_sd2 = (a, w, h) => { const c = yd(a, w, h, 1), k = yd(a, w, h, 0), u = new Float64Array(w * h); for (let d = 0; d < u.length; d++) u[d] = a[d] ? -(k[d] - 0.5) : c[d] - 0.5; return dv(u, w, h, 2); };
+// колёса ищем по низу контура: два места, где вещь касается земли
+function findWheels(d, w, h) { const t = Or({ d, w, h }); if (!t) return { list: [], sure: false }; const hh = Math.max(3, 0.03 * t.w), base = t.y0 + t.h - 1, runs = [];
+  for (let x = t.x0; x < t.x0 + t.w; x++) { let y = base; while (y >= t.y0 && !d[x + y * w]) y--; if (base - y > hh) continue; const l = runs[runs.length - 1]; l && x - l.b < 0.02 * t.w ? (l.b = x) : runs.push({ a: x, b: x }); }
+  const ok = runs.filter((r) => r.b - r.a > 0.05 * t.w && r.b - r.a < 0.24 * t.w); if (ok.length >= 2) { const f = (r) => { const c = r.b - r.a, R = Math.min(0.115 * t.w, Math.max(0.05 * t.w, (c * c / 4 + hh * hh) / (2 * hh))); return { x: (r.a + r.b) / 2, y: base - R, r: R }; }; return { list: ok.map(f), sure: t.w / t.h > 1.8 }; }
+  const R = 0.073 * t.w; return { list: [0.19, 0.8].map((k) => ({ x: t.x0 + k * t.w, y: base - R, r: R })), sure: false }; }
+function carFromPhoto(n) {
+  const t = Or(n.side); if (!t) throw Error("На фото сбоку ничего не выделено");
+  const res = 230, i = res / Math.max(t.w, t.h), s = Math.max(8, Math.round(t.w * i)), o = Math.max(8, Math.round(t.h * i)), A = Oh(n.side, s, o), { w, h } = A, fr = n.front && Or(n.front), tp = n.top && Or(n.top);
+  const S = Math.min(200, Math.max(24, Math.round(fr ? (fr.w / fr.h) * o : tp ? (tp.h / tp.w) * s : n.width ? n.width * s : 0.41 * s))), M = fr && Oh(n.front, S, o), Y = tp && Oh(n.top, s, S), T = S / 2, I = S + 2 * Dr, L = (I - 1) / 2;
+  const W = n.wheels.map((q) => ({ x: ((q.x - t.x0) / t.w) * s + Dr, z: ((t.y0 + t.h - q.y) / t.h) * o + Dr, r: (q.r / t.w) * s })), arch = 1.14, near = (x, k) => W.some((q) => Math.abs(x - q.x) < q.r * k);
+  // порог: низ кузова там, где нет колёс
+  const lows = []; for (let x = Dr; x < w - Dr; x++) if (!near(x, 1.3)) for (let z = 0; z < h; z++) if (A.g[x + z * w]) { lows.push(z); break; } lows.sort((a, b) => a - b);
+  const sill = lows.length ? lows[lows.length >> 1] : Dr + 0.6 * Math.max(0, ...W.map((q) => q.r)), g = A.g.slice(); for (let z = 0; z < sill; z++) for (let x = 0; x < w; x++) if (near(x, 1.3)) g[x + z * w] = 0;
+  const B = q_sd2(g, w, h), top = Array.from({ length: w }, (_, x) => { for (let z = h - 1; z >= 0; z--) if (g[x + z * w]) return z; return 0; }), end = (a, b) => Math.max(...top.slice(Math.round(Dr + a * s), Math.round(Dr + b * s)));
+  const roof = Math.max(...top), belt = Math.min(Dr + 0.74 * o, Math.max(Dr + 0.5 * o, Math.min(end(0.04, 0.2), end(0.8, 0.96)) + 0.01 * s)), xs = W.map((q) => q.x), mid = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : w / 2;
+  const tw = 0.13 * S, cy = T - tw / 2, rec = Math.max(1.6, 0.035 * S), ins = 0.028 * s, N = Math.max(3, 0.11 * S), F = new Float32Array(w * I * h);
+  for (let z = 0; z < h; z++) for (let x = 0; x < w; x++) { const c = x + z * w, u = (x - (w - 1) / 2) / (s / 2), up = z > belt ? (z - belt) / Math.max(1, roof - belt) : 0, plan = Y ? 1 : 1 - 0.15 * Math.min(1, Math.abs(u)) ** 5, hw = T * plan * (M ? 1 : 1 - 0.25 * up - (z < sill + 0.1 * o ? 0.03 : 0)), b = B[c];
+    let gx = 0, gz = 1; if (x > 1 && x < w - 2 && z > 1 && z < h - 2) { gx = B[c + 2] - B[c - 2]; gz = B[c + 2 * w] - B[c - 2 * w]; const l = Math.hypot(gx, gz) || 1; gx /= l; gz /= l; }
+    const side = Math.max(b + ins, belt + 0.012 * s - z, 0.007 * s - Math.abs(x - mid)), glass = n.windows && z > belt + 0.02 * s && z < roof - 0.012 * s && Math.abs(gx) > 0.3 && gz > 0.25;
+    for (let e = 0; e < I; e++) { const y = Math.abs(e - L); let G = mi(b, y - hw, N);
+      if (M) G = mi(G, M.sd[e + z * I], N); if (Y) G = mi(G, Y.sd[x + e * w], N);
+      if (n.windows) { if (side < 0 || y > hw - rec) G = Math.max(G, -Math.max(side, hw - rec - y)); if (glass && y < hw - 0.07 * S) G = Math.max(G, b + rec); }
+      for (const q of W) { const dx = x - q.x, dz = z - q.z, p = Math.hypot(dx, dz); if (p > q.r * 1.5) continue;
+        G = Math.max(G, -Math.max(p - q.r * arch, T - tw * 1.3 - y));
+        // шина, диск с пятью спицами, ступица и ось
+        let k = mi(p - q.r, Math.abs(y - cy) - tw / 2, tw * 0.25); const a = Math.atan2(dz, dx), st = (2 * Math.PI) / 5, v = a - st * Math.round(a / st), sp = Math.abs(Math.sin(v)) * p - 0.1 * q.r, hole = Math.max(p - 0.68 * q.r, 0.2 * q.r - p, -sp); k = Math.max(k, -Math.max(hole, cy - 0.1 * tw - y)); k = Math.max(k, -Math.max(p - 0.68 * q.r, cy + 0.33 * tw - y));
+        G = Math.min(G, k, Math.max(p - 0.2 * q.r, y - cy)); }
+      F[x + w * (e + I * z)] = G || 1e-6; } }
+  return Xh(F, w, I, h); }
+// пример: контур седана, дальше тот же путь, что и для фото
+function sampleCar() { const w = 920, h = 300, c = new OffscreenCanvas(w, h), x = c.getContext("2d"), X = (v) => 10 + v * 200, Z = (v) => 290 - v * 200; x.beginPath(); x.moveTo(X(0.03), Z(0.42));
+  for (const p of [[0, 0.62, 0.05, 0.86], [0.1, 0.94, 0.62, 0.97], [0.95, 1.36, 1.62, 1.4], [2.2, 1.41, 2.55, 1.24], [2.85, 1.05, 3.12, 0.95], [3.9, 0.9, 4.3, 0.74], [4.47, 0.66, 4.48, 0.45], [4.48, 0.26, 4.3, 0.22]]) x.quadraticCurveTo(X(p[0]), Z(p[1]), X(p[2]), Z(p[3])); x.lineTo(X(0.2), Z(0.24)); x.closePath(); x.fill();
+  const wheels = [0.88, 3.55].map((v) => ({ x: X(v), y: Z(0.33), r: 66 })); for (const q of wheels) { x.beginPath(); x.arc(q.x, q.y, q.r, 0, 7); x.fill(); } const p = x.getImageData(0, 0, w, h).data, d = new Uint8Array(w * h); for (let k = 0; k < d.length; k++) d[k] = p[4 * k + 3] > 127 ? 1 : 0;
+  return carFromPhoto({ side: { d, w, h }, wheels, windows: true }); }
+// колёса на фото: поправить мышью или пальцем
+const isCar = () => kt("#shape").value === "car", wheelsOn = () => isCar() && xn === "side" && Ne.side;
+function autoWheels() { const t = Ne.side; if (!t || t.whOwn) return; const f = findWheels(Ra(t.d, t.w, t.h), t.w, t.h); t.wh = f.list; return f.sure; }
+function carUI() { const c = isCar(); kt("#winL").hidden = !c; kt("#wtool").hidden = !(c && xn === "side"); kt("#whelp").hidden = kt("#wtool").hidden; if (!c && Js === "wheel") kt("[data-tool=lasso]").click(); if (xn && !kt("#mask").hidden) os(); }
+function drawWheels() { if (!wheelsOn()) return; const k = Pe.width / Math.max(1, Pe.getBoundingClientRect().width); for (const q of Ne.side.wh || []) { hn.lineWidth = 3 * k; hn.strokeStyle = "#00d0c0"; hn.beginPath(); hn.arc(q.x, q.y, q.r, 0, 7); hn.stroke(); hn.fillStyle = "#00d0c0"; for (const [x, r] of [[q.x, 7], [q.x + q.r, 9]]) { hn.beginPath(); hn.arc(x, q.y, r * k, 0, 7); hn.fill(); } } }
+let whD = null;
+function wheelDown(e) { const t = Ne.side, k = Pe.width / Pe.getBoundingClientRect().width, l = (t.wh ??= []), q = l.find((q) => Math.hypot(e[0] - q.x - q.r, e[1] - q.y) < 22 * k); t.whOwn = 1; if (q) return void (whD = { q, r: 1 }); const c = l.find((q) => Math.hypot(e[0] - q.x, e[1] - q.y) < Math.max(q.r * 0.8, 20 * k)); if (c) return void (whD = { q: c, o: [e[0] - c.x, e[1] - c.y], s: e }); if (l.length < 8) { const n = { x: e[0], y: e[1], r: l[0]?.r || t.w * 0.07 }; l.push(n); whD = { q: n, o: [0, 0], s: e, mv: 1 }; } }
+function wheelMove(e) { if (!whD) return; const { q } = whD, t = Ne.side; if (whD.r) q.r = Math.min(t.w * 0.25, Math.max(t.w * 0.02, e[0] - q.x)); else { if (Math.hypot(e[0] - whD.s[0], e[1] - whD.s[1]) > 5) whD.mv = 1; if (whD.mv) { q.x = e[0] - whD.o[0]; q.y = e[1] - whD.o[1]; } } os(); }
+function wheelUp() { if (whD && !whD.r && !whD.mv) Ne.side.wh = Ne.side.wh.filter((q) => q !== whD.q); whD = null; os(); }
+kt("#shape").addEventListener("change", () => { kt("#shape").dataset.own = 1; autoWheels(); carUI(); if (isCar() && Ne.side) kt("[data-tool=wheel]").click(); });
+
+// ===== ИИ через интернет: фото → 3D (сервис fal.ai, ключ пользователя) =====
+const AI = { pro: ["fal-ai/hunyuan-3d/v3.1/pro/image-to-3d", (u) => ({ input_image_url: u, generate_type: "Geometry" })], fast: ["fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d", (u) => ({ input_image_url: u, enable_geometry: true })] };
+let aiImg = "", aiName = "figura", aiRun = null; const aiSay = (t, bad) => { kt("#aiS").textContent = t; kt("#aiS").style.color = bad ? "var(--red)" : "var(--teal)"; }, aiKey = () => { try { return localStorage.getItem("temir-fal") || ""; } catch { return ""; } };
+const aiUI = () => { const p = TS.get("temir-ai-job"); kt("#aiGo").disabled = !!aiRun || !aiImg; kt("#aiStop").hidden = !aiRun; kt("#aiBack").hidden = !!aiRun || !p; };
+kt("#aiKey").value = aiKey(); kt("#aiKey").onchange = (e) => { try { const v = e.target.value.trim(); v ? localStorage.setItem("temir-fal", v) : localStorage.removeItem("temir-fal"); } catch {} };
+kt("#aiPick").onclick = () => kt("#aiF").click(); kt("#aiF").onchange = (e) => { const f = e.target.files[0]; e.target.value = ""; f && aiLoad(f); };
+async function aiLoad(f) { let b; try { b = await createImageBitmap(f, { imageOrientation: "from-image" }); } catch { return aiSay("Не удалось открыть фото. Нужен JPG, PNG или WEBP.", 1); }
+  const k = Math.min(1, 1600 / Math.max(b.width, b.height)), c = document.createElement("canvas"); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); if (Math.min(c.width, c.height) < 128) return aiSay("Фото слишком маленькое. Нужно хотя бы 500 точек по ширине.", 1); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+  aiImg = c.toDataURL("image/jpeg", 0.92); aiName = f.name.replace(/\.[^.]+$/, ""); kt("#aiP").src = aiImg; kt("#aiP").hidden = false; aiSay(""); aiUI(); }
+const aiHost = (u) => { const h = new URL(u); if (h.protocol !== "https:" || !/(^|\.)(fal\.run|falrun\.com)$/.test(h.hostname)) throw Error("Сервис прислал неверный адрес."); return u; };
+async function aiAsk(u, body) { let r; try { r = await fetch(aiHost(u), { method: body ? "POST" : "GET", headers: { Authorization: "Key " + aiKey(), Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body && JSON.stringify(body), signal: aiRun.signal }); } catch (e) { if (e.name === "AbortError") throw e; const x = Error("Нет связи с сервисом. Проверьте интернет и попробуйте ещё раз."); x.net = 1; throw x; }
+  const j = await r.json().catch(() => ({})); if (r.ok) return j; const d = typeof j.detail === "string" ? j.detail : j.detail?.[0]?.msg || j.message || "", x = Error(r.status === 401 ? "Ключ не подошёл. Скопируйте его ещё раз с сайта fal.ai." : r.status === 402 || (r.status === 403 && /balance|credit|locked|exhaust/i.test(d)) ? "На счёте fal.ai закончились деньги. Пополните его на сайте." : r.status === 403 ? "Ключ не подошёл. Скопируйте его ещё раз с сайта fal.ai." : r.status === 422 ? "Сервис не принял фото. Нужна одна вещь целиком на простом фоне." : `Сервис ответил ошибкой ${r.status}. Попробуйте позже.`); x.code = r.status; console.warn("fal", r.status, d); throw x; }
+const aiWait = (ms) => new Promise((ok, no) => { const s = aiRun.signal, t = setTimeout(ok, ms); s.addEventListener("abort", () => { clearTimeout(t); no(new DOMException("stop", "AbortError")); }, { once: true }); });
+// из GLB нужна только форма: картинки и материалы убираем, чтобы файл открывался легко
+function glbShape(b) { const v = new DataView(b); if (b.byteLength < 20 || v.getUint32(0, true) !== 0x46546c67) return b; const n = v.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 20, n))); for (const k of ["images", "textures", "samplers", "materials", "animations"]) delete j[k]; for (const m of j.meshes || []) for (const p of m.primitives || []) { delete p.material; if (p.extensions) delete p.extensions.KHR_materials_variants; } const ex = (l) => l?.filter((x) => !/texture|material/i.test(x)); if (j.extensionsRequired && !(j.extensionsRequired = ex(j.extensionsRequired)).length) delete j.extensionsRequired; if (j.extensionsUsed && !(j.extensionsUsed = ex(j.extensionsUsed)).length) delete j.extensionsUsed;
+  let t = new TextEncoder().encode(JSON.stringify(j)); const L = (t.length + 3) & ~3, rest = new Uint8Array(b, 20 + n), o = new Uint8Array(20 + L + rest.length), d = new DataView(o.buffer); o.fill(32, 20, 20 + L); o.set(t, 20); o.set(rest, 20 + L); d.setUint32(0, 0x46546c67, true); d.setUint32(4, 2, true); d.setUint32(8, o.length, true); d.setUint32(12, L, true); d.setUint32(16, 0x4e4f534a, true); return o.buffer; }
+// ставим длинной стороной вдоль: самый узкий прямоугольник вокруг вида сверху
+function alignMesh(m) { let best = [Infinity, 0]; const V = m.V, st = Math.max(1, Math.floor(V.length / 3 / 20000)) * 3, box = (a) => { const c = Math.cos(a), s = Math.sin(a); let x0 = 1e30, x1 = -1e30, y0 = 1e30, y1 = -1e30; for (let i = 0; i < V.length; i += st) { const x = V[i] * c - V[i + 1] * s, y = V[i] * s + V[i + 1] * c; x < x0 && (x0 = x); x > x1 && (x1 = x); y < y0 && (y0 = y); y > y1 && (y1 = y); } return [x1 - x0, y1 - y0]; };
+  for (let k = -45; k < 45; k++) { const [a, b] = box((k * Math.PI) / 180); if (a * b < best[0] * 0.999 || (a * b < best[0] * 1.001 && Math.abs(k) < Math.abs(best[1]))) best = [a * b, k]; } let k = best[1]; const [a, b] = box((k * Math.PI) / 180); if (Math.abs(k) < 3 && a >= b) return m; if (a < b) k += 90; const c = Math.cos((k * Math.PI) / 180), s = Math.sin((k * Math.PI) / 180), o = V.slice(); for (let i = 0; i < V.length; i += 3) { o[i] = V[i] * c - V[i + 1] * s; o[i + 1] = V[i] * s + V[i + 1] * c; } return { V: o, F: m.F }; }
+async function aiGo(job) { if (aiRun) return; if (!aiKey()) { kt("#aiKeyD").open = true; kt("#aiKey").focus(); return aiSay("Сначала вставьте ключ fal.ai.", 1); } aiRun = new AbortController(); aiUI(); const t0 = job?.t || Date.now();
+  try { if (!job) { aiSay("Отправляю фото…"); const [id, f] = AI[kt("#aiQ").value], r = await aiAsk("https://queue.fal.run/" + id, f(aiImg)); job = { s: aiHost(r.status_url), r: aiHost(r.response_url), n: aiName, t: t0 }; TS.set("temir-ai-job", job); }
+    for (let bad = 0; ;) { let s; try { s = await aiAsk(job.s); bad = 0; } catch (e) { if (!e.net || ++bad > 5) throw e; await aiWait(4000); continue; } if (s.status === "COMPLETED") break; const sec = Math.round((Date.now() - t0) / 1000); aiSay(s.status === "IN_QUEUE" ? `Жду очередь, ${sec} с. Страницу не закрывайте.` : `ИИ строит модель, ${sec} с. Обычно несколько минут.`); await aiWait(3000); }
+    aiSay("Скачиваю модель…"); const r = await aiAsk(job.r), u = r.model_glb?.url || r.model_urls?.glb?.url; if (!u || !/^https:/.test(u)) throw Error("Сервис не прислал модель. Попробуйте другое фото."); let b; try { const q = await fetch(u, { signal: aiRun.signal }); if (!q.ok) throw 0; b = await q.arrayBuffer(); } catch (e) { if (e.name === "AbortError") throw e; const x = Error("Модель готова, но не скачалась. Нажмите «Забрать готовую модель»."); x.net = 1; throw x; }
+    const m = await Rd({ name: job.n + ".glb", arrayBuffer: async () => b }, true); if (m) { TS.set("temir-ai-job", null); aiSay("Модель готова. Если она стоит боком, поверните её в разделе «Лист, шпильки, поворот»."); } else aiSay("Модель скачалась, но не открылась.", 1);
+  } catch (e) { if (e.name === "AbortError") aiSay("Остановлено. Если фото уже ушло, модель можно забрать кнопкой ниже."); else { console.warn(e); if (!e.net && job) TS.set("temir-ai-job", null); aiSay(e.message, 1); } } finally { aiRun = null; aiUI(); } }
+kt("#aiGo").onclick = () => aiGo(); kt("#aiBack").onclick = () => aiGo(TS.get("temir-ai-job")); kt("#aiStop").onclick = () => aiRun?.abort();
+kt("#find").onsubmit = (e) => { e.preventDefault(); const q = kt("#findQ").value.trim(); if (q) open("https://sketchfab.com/search?features=downloadable&type=models&q=" + encodeURIComponent(q), "_blank", "noopener"); };
+aiUI(); carUI();
+
 
 // ===== Шпильки: тонкие, свои, проверка =====
 const q_nf = (v) => Math.round(v).toLocaleString("ru-RU"), q_n1 = (v) => (+v.toFixed(1)).toLocaleString("ru-RU");
