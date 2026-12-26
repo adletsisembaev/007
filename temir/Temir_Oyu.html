@@ -32,7 +32,7 @@ button,.f input,.f select{min-height:44px;border-radius:8px;border:1px solid var
 #pick{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;bottom:6px;text-align:center;font-weight:600;font-size:15px;pointer-events:none;padding:5px 12px;border-radius:8px;background:#fffffff0;color:var(--ink)}
 .zoom{position:absolute;top:8px;right:0;display:flex;gap:6px}.zoom button{color:var(--ink);padding:0 12px;min-width:44px}.zoom [aria-label]{font-size:22px;line-height:1}
 .stage{z-index:5}.view.big{position:fixed;inset:0;height:100%;max-height:none;margin:0;z-index:50}.view.big .zoom{top:max(12px,env(safe-area-inset-top));right:12px}.view.big #pick{bottom:16px}
-.lang{display:inline-flex;gap:4px;flex:none}.lang button{padding:0 11px;font-size:14px}#photo{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600}
+.lang{display:inline-flex;gap:4px;flex:none}.lang button{padding:0 11px;font-size:14px}.oi a,.ol{display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;flex:1;text-align:center;font-size:15px}#photo{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600}
 #fdlg{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}#fdlg[open]{display:flex;flex-direction:column}#fdlg .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}#fdlg .hd h2{font-size:20px}#fbox{flex:1;min-height:0;display:grid;place-items:center;background:var(--soft);overflow:hidden}#fbox canvas{touch-action:none;display:block;cursor:move}
 .fc{padding:10px 16px max(12px,env(safe-area-inset-bottom));display:grid;gap:8px;max-height:46vh;overflow:auto}.fc .row2{display:flex;flex-wrap:wrap;gap:8px}.fc label{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;font-size:14px;flex:1 1 220px}.fc input[type=range]{accent-color:var(--teal);height:36px;width:100%}
 #pdlg{border:0;border-radius:14px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:92vh;background:var(--bg);color:var(--ink)}#pdlg::backdrop{background:#24090e99}#pdlg .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#pdlg h2{font-size:22px}#pbox{display:grid;gap:12px;margin-top:12px}#pbox svg{width:100%;max-height:300px;display:block}#pdlg input[type=range]{width:100%;accent-color:var(--teal);height:36px}
@@ -59,7 +59,7 @@ details summary::after{content:"";width:8px;height:8px;margin-left:10px;border:s
 .act{display:grid;gap:8px}
 @media(max-width:900px){#work .in{grid-template-columns:minmax(0,1fr)}.stage{position:static}.view{height:46vh;min-height:300px}}
 </style>
-<header class="top"><div class="in"><span class="logo">Темір Ою</span><nav class="tl"><span class="lang" role="group" aria-label="Тіл / Язык" translate="no"><button type="button" data-lang="kk" aria-pressed="false">Қаз</button><button type="button" data-lang="ru" aria-pressed="true">Рус</button></span><button id="toorders" type="button">Мои заказы</button><a href="#catalog">Все изделия</a></nav></div></header>
+<header class="top"><div class="in"><span class="logo">Темір Ою</span><nav class="tl"><span class="lang" role="group" aria-label="Тіл / Язык" translate="no"><button type="button" data-lang="kk" aria-pressed="false">Қаз</button><button type="button" data-lang="ru" aria-pressed="true">Рус</button></span><button id="toorders" type="button">Мои заказы</button><a href="#catalog">Все изделия</a><a href="Temir_Qabat.html" target="temir-qabat">3D-фигуры</a></nav></div></header>
 <main>
 <section id="work"><div class="in">
  <div class="stage"><h1 id="name">Ворота распашные</h1><p><span id="dims"></span> <b id="mprice"></b></p>
@@ -1087,6 +1087,241 @@ PDF не получился. Попробуйте ещё раз.|PDF шықпа�
 Кисть|Қылқалам
 Снежинка|Қар ұшқыны
 Капли|Тамшылар
+3D-фигура из слоёв металла для лазера|Лазерге арналған металл қабаттарынан 3D мүсін
+1. Вещь|1. Зат
+Из фото|Фотодан
+Готовая 3D|Дайын 3D
+Пример|Мысал
+Лошадь|Жылқы
+Машина|Көлік
+Файл OBJ, STL или GLB. Можно перетащить в окно.|OBJ, STL немесе GLB файлы. Терезеге сүйреп әкелуге болады.
+Открыть 3D-модель|3D модельді ашу
+Снимайте прямо, без наклона, лучше издалека. Нос вещи на фото сбоку и сверху справа.|Тура, қисайтпай, алыстан түсірген дұрыс. Бүйірден және үстінен түсірілген фотода заттың алды оң жақта болсын.
+Сбоку|Бүйірінен
+Спереди|Алдынан
+Сверху|Үстінен
+Убрать фото сбоку|Бүйір фотосын алып тастау
+Убрать фото спереди|Алдыңғы фотоны алып тастау
+Убрать фото сверху|Үстіңгі фотоны алып тастау
+Форма вещи|Зат пішіні
+Округлая (животное, ваза)|Дөңгелек (жануар, құмыра)
+Коробкой (машина, техника)|Қорап тәрізді (көлік, техника)
+Ширина, % от длины|Ені, ұзындығынан %
+0 = подобрать; нужна, если фото одно|0 = өзі таңдайды; фото біреу болса керек
+Построить 3D|3D құру
+2. Размер и металл|2. Өлшем мен металл
+Самая длинная сторона, мм|Ең ұзын жағы, мм
+Толщина металла, мм|Металл қалыңдығы, мм
+Зазор между слоями, мм|Қабаттар арасы, мм
+Как резать на слои|Қабаттарға қалай бөлу
+Поперёк|Көлденең
+Вдоль|Бойлай
+Лёжа|Жатқызып
+Лист, шпильки, поворот|Табақ, шпилькалар, бұру
+Лист, длина, мм|Табақ, ұзындығы, мм
+Лист, ширина, мм|Табақ, ені, мм
+Между деталями на листе, мм|Табақтағы бөлшектер арасы, мм
+Отверстие под шпильку, мм|Шпилька тесігі, мм
+От отверстия до края, мм|Тесіктен шетке дейін, мм
+Тонкая шпилька, отверстие, мм|Жіңішке шпилька, тесігі, мм
+Тонкие шпильки для мелких деталей|Ұсақ бөлшектерге жіңішке шпилькалар
+Заполнить пустоты внутри|Ішіндегі қуысты толтыру
+Повернуть вещь на 90°|Затты 90° бұру
+Набок|Бүйіріне
+Вперёд|Алға
+По кругу|Айналдыра
+3. Подставка|3. Тұғыр
+Форма плиты|Плита пішіні
+Прямоугольная|Тіктөртбұрышты
+Овальная|Сопақша
+Без подставки|Тұғырсыз
+Толщина плиты, мм|Плита қалыңдығы, мм
+Вылет за фигуру, мм|Мүсіннен шығыңқылығы, мм
+Отверстия под анкеры|Анкер тесіктері
+4 шт., Ø13 под М12|4 дана, М12 үшін Ø13
+4 шт., Ø17 под М16|4 дана, М16 үшін Ø17
+4. Готово к резке|4. Кесуге дайын
+Мои цены и работа|Менің бағаларым мен жұмыс
+пусто: считает программа|бос болса, бағдарлама есептейді
+Работа, часов|Жұмыс, сағат
+Скачать DXF для лазера|Лазерге DXF жүктеу
+Список деталей|Бөлшектер тізімі
+Слои|Қабаттар
+3D-модель|3D модель
+Шпильки|Шпилькалар
+Листы|Табақтар
+Фигура из слоёв, вращается мышью|Қабаттардан мүсін, тінтуірмен айналады
+Слой со шпильками|Шпилькалары бар қабат
+Слой|Қабат
+Обычная|Кәдімгі
+Тонкая|Жіңішке
+Весь слой|Бүкіл қабат
+Отменить|Болдырмау
+Расставить автоматически|Автоматты қою
+Щёлкните по детали, чтобы поставить шпильку, или по шпильке, чтобы убрать. Красный пунктир: слой ниже, зелёный: слой выше.|Шпилька қою үшін бөлшекті, алып тастау үшін шпильканы басыңыз. Қызыл пунктир: төменгі қабат, жасыл: жоғарғы қабат.
+Обвести|Айналдыра сызу
+Добавить|Қосу
+Стереть|Өшіру
+Убрать фон|Фонды алып тастау
+Кисть|Қылқалам
+Сначала|Басынан
+Светлым остаётся вещь, тёмным фон. Если фон сложный, обведите вещь мышью или точками по контуру.|Ашық қалғаны зат, қараңғысы фон. Фон күрделі болса, затты тінтуірмен немесе контур бойынша нүктелермен айналдыра сызыңыз.
+Собрано слоёв|Жиналған қабат
+Раздвинуть|Ажырату
+{} и ещё {}|{} және тағы {}
+и ещё|және тағы
+Себестоимость|Өзіндік құны
+Цена с наценкой|Үстемемен баға
+Металл, {} кг, листы целиком|Металл, {} кг, толық табақтар
+Металл, {} кг с обрезками|Металл, {} кг, қалдықпен
+Резка, {} м|Кесу, {} м
+Врезка, {} шт.|Тесу, {} рет
+Покраска, {} м²|Бояу, {} м²
+Работа, {} ч|Жұмыс, {} сағ
+Шпильки, втулки, гайки|Шпилька, төлке, гайка
+Наценка, %|Үстеме, %
+Металл, ₸ за кг|Металл, ₸/кг
+Работа, ₸ за час|Жұмыс, ₸/сағат
+Шпилька обычная, ₸ за м|Кәдімгі шпилька, ₸/м
+Шпилька тонкая, ₸ за м|Жіңішке шпилька, ₸/м
+Втулка, ₸ за шт.|Төлке, ₸/дана
+Гайка с шайбой, ₸|Шайбалы гайка, ₸
+Покраска, ₸ за м²|Бояу, ₸/м²
+Покраска|Бояу
+Без покраски|Боясыз
+Порошковая|Ұнтақты
+Остаток листа|Табақ қалдығы
+Остаётся мне, в цену не входит|Өзімде қалады, бағаға кірмейді
+Считать лист целиком|Табақты толық есептеу
+Толщина|Қалыңдығы
+Рез, ₸/м|Кесу, ₸/м
+Врезка, ₸|Тесу, ₸
+Рез {} мм|{} мм кесу
+Врезка {} мм|{} мм тесу
+Цены стоят для примера, впишите свои. Они сохраняются в этом браузере.|Бағалар мысал үшін берілген, өз бағаңызды жазыңыз. Олар осы браузерде сақталады.
+Слоёв|Қабат
+Деталей|Бөлшек
+Листов|Табақ
+Масса|Салмағы
+Рез|Кесу
+Шпилек|Шпилька
+Нет|Жоқ
+Длина {}, ширина {}, высота {} мм|Ұзындығы {}, ені {}, биіктігі {} мм
+Без шпильки, только приварить|Шпилькасыз, тек дәнекерлеу керек
+На одной шпильке, могут повернуться|Бір шпилькада, бұрылып кетуі мүмкін
+К подставке только приварить|Тұғырға тек дәнекерлеу керек
+Внизу нет ровного места под шипы: фигуру к подставке приварите.|Төменде тіс шығаратын тегіс орын жоқ: мүсінді тұғырға дәнекерлеңіз.
+Ваших шпилек не поместилось: {}.|Сыймаған шпилькаларыңыз: {}.
+Убраны крошечные кусочки: {} шт.|Алып тасталған өте ұсақ бөліктер: {} дана.
+Фигура распалась на {} отдельные части. Добавьте шпильки вручную или выберите другое направление реза.|Мүсін {} бөлек бөлікке бөлініп кетті. Шпилькаларды қолмен қосыңыз немесе кесу бағытын өзгертіңіз.
+Не влезли в лист: {}. Их нет в DXF. Уменьшите вещь или возьмите лист больше.|Табаққа сыймады: {}. Олар DXF-те жоқ. Затты кішірейтіңіз немесе үлкенірек табақ алыңыз.
+Подставка больше листа. Уменьшите вылет или возьмите лист больше.|Тұғыр табақтан үлкен. Шығыңқылығын азайтыңыз немесе үлкенірек табақ алыңыз.
+Фигура упадёт: центр тяжести вне опоры. Увеличьте вылет подставки.|Мүсін құлайды: ауырлық центрі тіректен тыс. Тұғырдың шығыңқылығын арттырыңыз.
+Фигура упадёт: центр тяжести вне опоры. Поставьте подставку.|Мүсін құлайды: ауырлық центрі тіректен тыс. Тұғыр қойыңыз.
+Легко опрокинуть: наклон всего {}°, или толчок сверху около {} кг. Увеличьте вылет или закрепите анкерами.|Оңай аударылады: бар болғаны {}° еңіс немесе үстінен шамамен {} кг итеру жеткілікті. Шығыңқылығын арттырыңыз немесе анкермен бекітіңіз.
+Легко опрокинуть: наклон всего {}°, или толчок сверху около {} кг. Поставьте подставку.|Оңай аударылады: бар болғаны {}° еңіс немесе үстінен шамамен {} кг итеру жеткілікті. Тұғыр қойыңыз.
+Стоит устойчиво: падает при наклоне {}° или от толчка сверху около {} кг.|Берік тұр: {}° еңкейгенде немесе үстінен шамамен {} кг итергенде құлайды.
+Стоит устойчиво: падает при наклоне {}° или от толчка сверху около {} кг. Анкеры сюда не входят.|Берік тұр: {}° еңкейгенде немесе үстінен шамамен {} кг итергенде құлайды. Анкерлер есепке кірмейді.
+Лист {} из {}: {} мм, занято {}%|Табақ {}/{}: {} мм, {}% толған
+Подставка: {} мм, лист {} мм|Тұғыр: {} мм, табақ {} мм
+Модель не замкнута, поэтому пустоты внутри заполнены. Проверьте слои.|Модель тұйықталмаған, сондықтан ішіндегі қуыс толтырылды. Қабаттарды тексеріңіз.
+В файле нет 3D-поверхности.|Файлда 3D бет жоқ.
+На фото сбоку ничего не выделено|Бүйір фотосында ештеңе белгіленбеген
+Не получилось|Мүмкін болмады
+Не удалось открыть фото. Нужен JPG, PNG или WEBP.|Фотоны ашу мүмкін болмады. JPG, PNG немесе WEBP керек.
+Нужен файл OBJ, STL или GLB. Из 3ds Max: File → Export → OBJ.|OBJ, STL немесе GLB файлы керек. 3ds Max-тан: File → Export → OBJ.
+Открываю фото…|Фото ашылуда…
+Отменено.|Болдырылмады.
+Получается {} слоёв. Увеличьте зазор или толщину, можно до 400.|{} қабат шығады. Арасын немесе қалыңдығын арттырыңыз, 400-ге дейін болады.
+Режу на слои…|Қабаттарға бөлінуде…
+Слишком тяжёлая модель: {} тыс. треугольников. Упростите до 1 млн.|Модель тым ауыр: {} мың үшбұрыш. 1 миллионға дейін жеңілдетіңіз.
+Слоёв не получилось: вещь слишком маленькая для такой толщины.|Қабат шықпады: зат мұндай қалыңдыққа тым кішкентай.
+Сначала добавьте фото сбоку.|Алдымен бүйір фотосын қосыңыз.
+Соседних слоёв в этом месте нет: шпильке не за что держаться.|Бұл жерде көрші қабат жоқ: шпилька ұстайтын ештеңе жоқ.
+Здесь не поместится. Попробуйте тонкую шпильку или другое место.|Мұнда сыймайды. Жіңішке шпильканы немесе басқа жерді көріңіз.
+Здесь не поместится: слишком близко к краю или к другой шпильке.|Мұнда сыймайды: шетке немесе басқа шпилькаға тым жақын.
+Шпилька добавлена: слои {}.|Шпилька қосылды: {} қабаттар.
+Шпилька убрана.|Шпилька алынды.
+Шпильки расставлены автоматически.|Шпилькалар автоматты қойылды.
+Ставлю шпильки и раскладываю…|Шпилькалар қойылып, орналастырылуда…
+Строю 3D из фото…|Фотодан 3D құрылуда…
+Строю модель…|Модель құрылуда…
+Читаю модель…|Модель оқылуда…
+Этот GLB сжат или повреждён. Сохраните модель как OBJ или STL.|Бұл GLB сығылған немесе бүлінген. Модельді OBJ немесе STL етіп сақтаңыз.
+Фото|Фото
+готово, поправить|дайын, түзету
+нужно обязательно|міндетті түрде керек
+точнее ширина|ені дәлірек
+точнее|дәлірек
+СПИСОК ДЕТАЛЕЙ И СБОРКА: {}|БӨЛШЕКТЕР ТІЗІМІ МЕН ЖИНАУ: {}
+Габарит фигуры: {} мм (длина x ширина x высота)|Мүсін өлшемі: {} мм (ұзындығы x ені x биіктігі)
+Слоёв: {}, деталей: {}|Қабат: {}, бөлшек: {}
+Металл: {} мм, зазор между слоями: {} мм|Металл: {} мм, қабаттар арасы: {} мм
+Масса с подставкой (сталь): {} кг, длина реза слоёв: {} м|Тұғырымен салмағы (болат): {} кг, қабаттарды кесу ұзындығы: {} м
+ПОДСТАВКА: лист {} мм, {} мм, 1 шт, слой CUT_BASE в DXF.|ТҰҒЫР: табақ {} мм, {} мм, 1 дана, DXF-те CUT_BASE қабаты.
+Нижние концы шпилек вставить в отверстия плиты и приварить снизу заподлицо.|Шпилькалардың төменгі ұшын плита тесіктеріне салып, астынан тегістеп дәнекерлеу керек.
+Фигуру к плите приварить.|Мүсінді плитаға дәнекерлеу керек.
+Шипы слоёв вставить в пазы плиты ({} шт) и приварить снизу. Сначала вырежьте пробный паз.|Қабаттардың тістерін плита ойықтарына ({} дана) салып, астынан дәнекерлеу керек. Алдымен сынама ойық кесіп көріңіз.
+ШПИЛЬКИ. К длине добавлен запас под гайки.|ШПИЛЬКАЛАР. Ұзындығына гайкаға қор қосылған.
+{}: слои {}, {}, длина {} мм, отверстие {} мм, низ в плиту|{}: {} қабаттар, {}, ұзындығы {} мм, тесігі {} мм, төменгі ұшы плитаға
+{}: слои {}, {}, длина {} мм, отверстие {} мм|{}: {} қабаттар, {}, ұзындығы {} мм, тесігі {} мм
+Втулки на {}: {} шт, длина {} мм|{} төлкелері: {} дана, ұзындығы {} мм
+СБОРКА: слои надеваются на шпильки по порядку номеров, между ними втулки, по концам гайки.|ЖИНАУ: қабаттар шпилькаларға нөмір ретімен кигізіледі, араларына төлке, ұштарына гайка қойылады.
+Номера на всех деталях должны смотреть в одну сторону.|Барлық бөлшектегі нөмірлер бір жаққа қарап тұруы керек.
+ДЕТАЛИ (номер = слой, через дефис = кусок этого слоя)|БӨЛШЕКТЕР (нөмір = қабат, дефистен кейін = сол қабаттың бөлігі)
+НЕ ВЛЕЗЛА В ЛИСТ|ТАБАҚҚА СЫЙМАДЫ
+шип в подставку|тісі тұғырға
+БЕЗ ШПИЛЬКИ, приварить|ШПИЛЬКАСЫЗ, дәнекерлеу керек
+лист|табақ
+кг|кг
+3D-фигуры|3D мүсіндер
+Ворота и изделия|Қақпа мен бұйымдар
+5. Заказ|5. Тапсырыс
+Заказ|Тапсырыс
+Название фигуры|Мүсін атауы
+Клиент|Клиент
+Добавить фигуру в заказ|Мүсінді тапсырысқа қосу
+Добавить как ещё одну фигуру|Тағы бір мүсін ретінде қосу
+Сохранить изменения в заказе|Тапсырыстағы өзгерісті сақтау
+Открыть в Темір Қабат|Темір Қабат ішінде ашу
+Добавить 3D-фигуру|3D мүсін қосу
+КП и лист для цеха в Темір Ою|КҰ мен цех парағы Темір Ою ішінде
+Файлы Temir_Oyu.html и Temir_Qabat.html держите в одной папке.|Temir_Oyu.html мен Temir_Qabat.html файлдарын бір қалтада сақтаңыз.
+Заказ не виден в Темір Ою?|Тапсырыс Темір Ою ішінде көрінбей ме?
+Некоторые браузеры не дают двум файлам общую память. Сохраните заказ в файл и загрузите его в Темір Ою: «Мои заказы», «Загрузить из файла».|Кейбір браузерлер екі файлға ортақ жад бермейді. Тапсырысты файлға сақтап, Темір Ою ішінде жүктеңіз: «Менің тапсырыстарым», «Файлдан жүктеу».
+Сохранить заказ в файл|Тапсырысты файлға сақтау
+Новый заказ|Жаңа тапсырыс
+Новый заказ № {}|Жаңа тапсырыс № {}
+Заказ № {}, {}|№ {} тапсырыс, {}
+Заказ № {}|№ {} тапсырыс
+Фигура в заказе № {}.|Мүсін № {} тапсырыста.
+Изменения сохранены в заказе № {}.|Өзгерістер № {} тапсырыста сақталды.
+Этой фигуры уже нет в заказе.|Бұл мүсін тапсырыста жоқ.
+Не хватило места в памяти браузера. Сохраните копию заказов в файл и удалите старые.|Браузер жадында орын жетпеді. Тапсырыстар көшірмесін файлға сақтап, ескілерін жойыңыз.
+Самой фигуры в этом браузере нет. Загрузите копию заказов из файла в Темір Ою.|Мүсіннің өзі бұл браузерде жоқ. Темір Ою ішінде тапсырыстар көшірмесін файлдан жүктеңіз.
+Открываю фигуру…|Мүсін ашылуда…
+Итого по заказу|Тапсырыс бойынша барлығы
+Штук|Дана
+Цена за 1 шт., ₸|1 дана бағасы, ₸
+Открыть|Ашу
+Убрать|Алып тастау
+Пока пусто|Әзірге бос
+Лошадь|Жылқы
+Машина|Көлік
+Фигура|Мүсін
+Габарит: {} мм|Өлшемі: {} мм
+Металл: {} мм, слоёв: {}|Металл: {} мм, қабат: {}
+Подставка: {} мм, лист {} мм|Тұғыр: {} мм, табақ {} мм
+Покраска: порошковая|Бояу: ұнтақты
+Без покраски|Боясыз
+Вес: около {} кг|Салмағы: шамамен {} кг
+Чертёж DXF этой фигуры скачайте в Темір Қабат.|Бұл мүсіннің DXF сызбасын Темір Қабат ішінен жүктеңіз.
+Цены общие с Темір Ою.|Бағалар Темір Ою-мен ортақ.
+Размер, мм|Өлшемі, мм
+Лист|Табақ
+Копия: {}. Большие фигуры не вошли, их осталось: {}.|Көшірме: {}. Үлкен мүсіндер сыймады, қалғаны: {}.
+Сварить|Дәнекерлеу
+сварить|дәнекерлеу
 `;
 // ===== Язык: русский и казахский =====
 // Перевод идёт поверх готовых надписей: словарь фраз, шаблоны с {} и части фраз. \uE000…\uE001 — текст человека, его не трогаем
@@ -1106,8 +1341,29 @@ function trNode(n){if(n.nodeType===3){if(n.parentElement?.closest('[translate=no
   for(const c of n.childNodes)trNode(c)}
 new MutationObserver(l=>{for(const m of l)if(m.type==='childList')m.addedNodes.forEach(trNode);else if(m.type==='characterData')trNode(m.target);else trNode(m.target)}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
 function setLang(v){LANG=v;try{localStorage.setItem('temir-lang',v)}catch{}document.documentElement.lang=v;for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===v);trNode(document.body)}
+window.setLang=setLang;
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-lang]');if(b)setLang(b.dataset.lang)});
 setLang(LANG);window.tLang=()=>LANG})();
+</script>
+<script>
+// ===== Общее для Темір Ою и Темір Қабат: память, фигуры, язык =====
+window.TS=(()=>{
+  const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+  // цены: каждая программа пишет только свои поля, чужие не трогает
+  const saveEnv=e=>{const d=get('temir-env');return set('temir-env',{...(d&&typeof d==='object'?d:{}),...e})};
+  // сами фигуры тяжёлые, они лежат в IndexedDB
+  let db;const open=()=>db??=new Promise((ok,no)=>{const r=indexedDB.open('temir',1);r.onupgradeneeded=()=>r.result.createObjectStore('figs');r.onsuccess=()=>ok(r.result);r.onerror=()=>{db=null;no(r.error)}});
+  const run=async(m,f)=>{const d=await open();return new Promise((ok,no)=>{const t=d.transaction('figs',m),q=f(t.objectStore('figs'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+  const figGet=k=>run('readonly',s=>s.get(k)),figPut=(k,v)=>run('readwrite',s=>s.put(v,k)),figDel=k=>run('readwrite',s=>s.delete(k)),figKeys=()=>run('readonly',s=>s.getAllKeys());
+  const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},un=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+  const okMesh=m=>m&&m.V?.length>=9&&m.V.length%3===0&&m.F?.length>=3&&m.F.length%3===0&&m.V.every(Number.isFinite)&&m.F.every(i=>i>=0&&i<m.V.length/3);
+  async function packFigs(orders){const figs={};let size=0,left=0;for(const k of new Set(orders.flatMap(o=>o.items.filter(i=>i.fig).map(i=>i.f)))){let m;try{m=await figGet(k)}catch{}if(!m)continue;const v=[b64(Float32Array.from(m.V)),b64(Uint32Array.from(m.F))];if(size+v[0].length+v[1].length>4e7){left++;continue}size+=v[0].length+v[1].length;figs[k]=v}return{figs,left}}
+  async function unpackFigs(figs){for(const k in figs||{})try{if(!/^[a-z0-9]{4,40}$/.test(k)||await figGet(k))continue;const m={V:Float64Array.from(un(figs[k][0],Float32Array)),F:un(figs[k][1],Uint32Array),ts:Date.now()};if(okMesh(m))await figPut(k,m)}catch{}}
+  const str=(v,n)=>String(v??'').slice(0,n),num=(v,d=0)=>Number.isFinite(+v)&&+v>=0?Math.min(1e13,+v):d,id=v=>/^[a-z0-9]{1,40}$/.test(str(v,41))?str(v,41):'';
+  function sanFig(i){if(!i?.fig||!id(i.u)||!/^[a-z0-9]{4,40}$/.test(i.f))return null;const p={},q=i.p&&typeof i.p==='object'?i.p:{};for(const k of['size','t','gap','sw','sh','sgap','hole','edge','thin','bt','bm','ba','axis','thinOn','fill','hrs'])if(Number.isFinite(+q[k])&&q[k]!==null)p[k]=+q[k];p.bk=['rect','oval','no'].includes(q.bk)?q.bk:'no';p.axis=[0,1,2].includes(p.axis)?p.axis:2;p.own=Array.isArray(q.own)?q.own.slice(0,400).map(r=>({x:+r?.x,y:+r?.y,a:+r?.a,b:+r?.b,thin:r?.thin?1:0})).filter(r=>[r.x,r.y,r.a,r.b].every(Number.isFinite)):null;
+    return{u:i.u,fig:1,id:'qabat',f:i.f,name:str(i.name,80)||'Фигура',q:Math.max(1,Math.min(9999,Math.round(num(i.q,1)))),price:num(i.price),cost:num(i.cost),desc:str(i.desc,1000),shop:str(i.shop,60000),pic:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,900000}$/.test(i.pic)?i.pic:'',p}}
+  addEventListener('storage',e=>{if(e.key==='temir-lang'&&(e.newValue==='kk'||e.newValue==='ru')&&e.newValue!==tLang())setLang(e.newValue)});
+  return{get,set,saveEnv,figGet,figPut,figDel,figKeys,packFigs,unpackFigs,okMesh,sanFig,num,uid:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7)}})();
 </script>
 <script>/*******************************************************************************
  *                                                                              *
@@ -10591,7 +10847,7 @@ $('form').onsubmit=$('env').onsubmit=e=>e.preventDefault();
 $('form').oninput=e=>{const[a,k]=e.target.id.split('-');if(a==='t')o.lines[+k].s=e.target.value;else{const f=lim(k);if(!f)return;const v=+e.target.value;if(!(v>=f[2]&&v<=(f[5]||f[3])))return;setv(k,v);const x=$((a==='p'?'n-':'p-')+k);if(a==='n')x.max=Math.max(f[3],v);x.value=v}later()};
 $('form').onchange=e=>{const[a,k]=e.target.id.split('-');if(a!=='n')return;const f=lim(k);if(!f)return;const v=Math.max(f[2],Math.min(f[5]||f[3],+e.target.value||getv(k)));setv(k,v);$('p-'+k).max=Math.max(f[3],v);e.target.value=$('p-'+k).value=v;later()};
 $('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pnew')return opNew();if(b.id==='pdel'){const t=delPat();if(t)$('pdm').textContent=t;return}if(b.id==='webauto'){o.web=0;update();return}if(b.dataset.add||b.dataset.del){const f=lim('H'),L=o.lines;let i;if(b.dataset.add){const h=Math.min(40,L[L.length-1].h);L.push({s:'',h});i=L.length-1;o.H=Math.min(1e5,Math.round((o.H+h*1.72)/10)*10)}else{i=+b.dataset.del;const[l]=L.splice(i,1);o.H=Math.max(f[2],Math.round((o.H-l.h*1.72)/10)*10);i=Math.min(i,L.length-1)}form();update();$('t-'+i).focus({preventScroll:true});return}if(b.dataset.p){const re=(k=>k==='taza'?0:PAT[k].u?k:1)(o.pat)!==(k=>k==='taza'?0:PAT[k].u?k:1)(b.dataset.p);o.pat=b.dataset.p;if(re){const y=document.querySelector('.pv').scrollTop;form();document.querySelector('.pv').scrollTop=y;document.querySelector(`[data-p=${o.pat}]`).focus({preventScroll:true});update();return}}if(b.dataset.t)o.t=+b.dataset.t;if(b.dataset.f)o.font=b.dataset.f;if(b.dataset.o){const[,,v]=[...(TYPE[cur.ty].opt||[]),...COM].find(q=>q[0]===b.dataset.o);o[b.dataset.o]=v.find(q=>String(q[0])===b.dataset.x)[0];form();update();$('form').querySelector(`[data-o=${b.dataset.o}][data-x="${b.dataset.x}"]`)?.focus({preventScroll:true});return}for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);update()};
-const save=()=>{try{localStorage.setItem('temir-env',JSON.stringify(env))}catch{}};
+const save=()=>{try{TS.saveEnv(env)}catch{}};
 $('env').onchange=e=>{env[e.target.id.slice(2)]=+e.target.value;clean();envForm();save();update()};
 try{$('tint').open=localStorage.getItem('temir-tint')==='1'}catch{}
 $('tint').ontoggle=()=>{if(!mob)try{localStorage.setItem('temir-tint',$('tint').open?'1':'0')}catch{}};
@@ -10662,7 +10918,7 @@ let orders=[],ord,ed=null,firm={name:'',tel:'',adr:'',bin:'',txt:''};
 const FIRM=[['name','Название или имя'],['tel','Телефон, WhatsApp'],['adr','Город, адрес'],['bin','БИН или ИИН'],['txt','Строка внизу КП, например гарантия']];
 const str=(v,n=200)=>String(v??'').slice(0,n),num=(v,d=0)=>Number.isFinite(+v)&&+v>=0?Math.min(1e13,+v):d;
 const newOrd=()=>({id:uid(),num:Math.max(0,...orders.map(x=>x.num))+1,date:Date.now(),st:0,client:'',tel:'',adr:'',days:14,pre:50,ship:0,inst:0,memo:'',items:[]});
-function sanOrd(x){const d=newOrd(),id=str(x?.id,40);return{...d,id:/^[a-z0-9]+$/.test(id)?id:d.id,num:Math.round(num(x.num,d.num)),date:num(x.date)>0&&num(x.date)<8e12?num(x.date):d.date,st:ST[x.st]?+x.st:0,client:str(x.client),tel:str(x.tel),adr:str(x.adr),memo:str(x.memo,500),days:num(x.days,14),pre:Math.min(100,num(x.pre,50)),ship:num(x.ship),inst:num(x.inst),items:(Array.isArray(x.items)?x.items:[]).slice(0,100).flatMap(i=>{const c=findCat(i?.id);if(!c)return[];const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:DC.c1;return[{u:/^[a-z0-9]+$/.test(str(i.u,40))?str(i.u,40):uid(),id:c.id,o:san(c,i.o),q:Math.max(1,Math.min(9999,Math.round(num(i.q,1)))),price:num(i.price),cost:num(i.cost),c1:hex(i.c1),c2:hex(i.c2),...(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,900000}$/.test(i.ph)?{ph:i.ph}:{})}]})}}
+function sanOrd(x){const d=newOrd(),id=str(x?.id,40);return{...d,id:/^[a-z0-9]+$/.test(id)?id:d.id,num:Math.round(num(x.num,d.num)),date:num(x.date)>0&&num(x.date)<8e12?num(x.date):d.date,st:ST[x.st]?+x.st:0,client:str(x.client),tel:str(x.tel),adr:str(x.adr),memo:str(x.memo,500),days:num(x.days,14),pre:Math.min(100,num(x.pre,50)),ship:num(x.ship),inst:num(x.inst),items:(Array.isArray(x.items)?x.items:[]).slice(0,100).flatMap(i=>{if(i?.fig){const f=TS.sanFig(i);return f?[f]:[]}const c=findCat(i?.id);if(!c)return[];const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:DC.c1;return[{u:/^[a-z0-9]+$/.test(str(i.u,40))?str(i.u,40):uid(),id:c.id,o:san(c,i.o),q:Math.max(1,Math.min(9999,Math.round(num(i.q,1)))),price:num(i.price),cost:num(i.cost),c1:hex(i.c1),c2:hex(i.c2),...(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,900000}$/.test(i.ph)?{ph:i.ph}:{})}]})}}
 const total=x=>x.items.reduce((s,i)=>s+i.price*i.q,0)+x.ship+x.inst,edItem=()=>{const i=ord.items.find(i=>i.u===ed);return i&&i.id===cur.id?i:null};
 const full=x=>x.items.length||x.client||x.tel||x.adr||x.memo;
 const dimT=(id,o)=>TYPE[findCat(id).ty].f.map(([k])=>nf(o[k])).join(' × ')+' мм',dat=t=>new Date(t).toLocaleDateString('ru-RU');
@@ -10674,7 +10930,8 @@ function sums(){const e=$('ordsum');if(!e)return;e.textContent=nf(total(ord))+' 
 function ordForm(){if(!ord)return;const e=edItem(),inp=(k,n,t='text',x='')=>`<label>${n}<input type="${t}" id="od-${k}" value="${esc(ord[k])}" ${x}></label>`;
   $('ord').innerHTML=`<div class="hd"><h3>Заказ № ${ord.num} от ${dat(ord.date)}</h3><button type="button" data-a="list">Все</button></div>`
   +(e?'<button type="button" class="go" data-a="upd">Сохранить изменения в заказе</button><button type="button" data-a="add">Добавить как ещё одно изделие</button>':'<button type="button" class="go" data-a="add">Добавить это изделие в заказ</button>')
-  +ord.items.map(i=>`<div class="oi${e===i?' on':''}" data-u="${i.u}"><span><b>${findCat(i.id).n}</b><br><span class="small">${dimT(i.id,i.o)}${i.o.pat==='taza'?'':', '+PAT[i.o.pat].n}${i.ph?', в КП фото объекта':''}</span></span><div class="q"><label>Штук<input type="number" min="1" data-k="q" value="${i.q}"></label><label>Цена за 1 шт., ₸<input type="number" min="0" data-k="price" value="${i.price}"></label></div><div class="b"><button type="button" data-a="edit">${e===i?'Открыто':'Изменить'}</button><button type="button" data-a="del">Убрать</button></div></div>`).join('')
+  +ord.items.map(i=>i.fig?`<div class="oi" data-u="${i.u}"><span><b>${iName(i)}</b><br><span class="small">${esc(i.desc.split('\n')[0])}</span></span><div class="q"><label>Штук<input type="number" min="1" data-k="q" value="${i.q}"></label><label>Цена за 1 шт., ₸<input type="number" min="0" data-k="price" value="${i.price}"></label></div><div class="b"><a href="Temir_Qabat.html#fig=${i.u}" target="temir-qabat">Открыть в Темір Қабат</a><button type="button" data-a="del">Убрать</button></div></div>`:`<div class="oi${e===i?' on':''}" data-u="${i.u}"><span><b>${findCat(i.id).n}</b><br><span class="small">${dimT(i.id,i.o)}${i.o.pat==='taza'?'':', '+PAT[i.o.pat].n}${i.ph?', в КП фото объекта':''}</span></span><div class="q"><label>Штук<input type="number" min="1" data-k="q" value="${i.q}"></label><label>Цена за 1 шт., ₸<input type="number" min="0" data-k="price" value="${i.price}"></label></div><div class="b"><button type="button" data-a="edit">${e===i?'Открыто':'Изменить'}</button><button type="button" data-a="del">Убрать</button></div></div>`).join('')
+  +'<a class="ol" href="Temir_Qabat.html" target="temir-qabat">Добавить 3D-фигуру</a>'
   +`<div class="two">${inp('client','Клиент')}${inp('tel','Телефон','tel')}</div>${inp('adr','Адрес объекта')}<div class="two">${inp('days','Срок, рабочих дней','number','min="0"')}${inp('pre','Предоплата, %','number','min="0" max="100"')}${inp('ship','Доставка, ₸','number','min="0"')}${inp('inst','Монтаж, ₸','number','min="0"')}</div>${inp('memo','Заметка для цеха, клиент не видит')}
   <div class="sum"><span>Итого</span><span id="ordsum"></span></div><p class="small" id="ordgain"></p>
   <button type="button" class="go" data-a="kp">КП для клиента, PDF</button><button type="button" data-a="shop">Лист для цеха, PDF</button><p class="small" id="ordsay" role="status"></p>`;sums()}
@@ -10688,17 +10945,17 @@ $('ord').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;con
   if(a==='edit'){ed=u;env.c1=it.c1;env.c2=it.c2;cols();setState(it.id,it.o);ordForm();$('work').scrollIntoView()}
   if(a==='kp'||a==='shop'){if(!ord.items.length)return ordSay('Сначала добавьте изделие в заказ.');b.disabled=true;ordSay('Готовлю PDF…');await new Promise(r=>setTimeout(r,30));try{const p=await(a==='kp'?pdfKP:pdfShop)(ord),f=(a==='kp'?'KP':'Ceh')+'-'+ord.num+'.pdf';if(a==='kp'&&ord.st===0){ord.st=1;saveOrd()}
       if(inClaude)await give(f,p,'PDF готов.');else put(f,p);ordSay('Готов файл '+f+'.'+(a==='kp'&&!firm.name?' Впишите название в «Моя компания для КП», чтобы оно стояло сверху.':''))}catch(x){console.error(x);ordSay('PDF не получился. Попробуйте ещё раз.')}b.disabled=false}};
-function ordList(){$('olist').innerHTML=orders.length?[...orders].sort((a,b)=>b.num-a.num).map(x=>`<div class="or" data-id="${x.id}"><div class="t"><span><b>№ ${x.num}${x.client?', '+tU(esc(x.client)):''}</b>${x===ord?' (открыт)':''}<br><span class="small">${dat(x.date)}${x.items.length?'. '+x.items.map(i=>findCat(i.id).n+(i.q>1?' × '+i.q:'')).join(', '):''}</span></span><b>${nf(total(x))} ₸</b></div><div class="b"><select aria-label="Состояние заказа № ${x.num}">${ST.map((s,i)=>`<option value="${i}"${x.st===i?' selected':''}>${s}</option>`).join('')}</select><button type="button" data-a="open">Открыть</button><button type="button" data-a="copy">Копия</button><button type="button" data-a="del">Удалить</button></div></div>`).join(''):'<p>Пока пусто. Настройте изделие и нажмите «Добавить это изделие в заказ».</p>';if(!$('dlg').open)$('dlg').showModal()}
-const openOrd=x=>{ord=x;ed=null;const i=x.items[0];if(i){ed=i.u;env.c1=i.c1;env.c2=i.c2;cols();setState(i.id,i.o)}saveOrd();ordForm();$('dlg').close();if(mob)tab('save')};
+function ordList(){$('olist').innerHTML=orders.length?[...orders].sort((a,b)=>b.num-a.num).map(x=>`<div class="or" data-id="${x.id}"><div class="t"><span><b>№ ${x.num}${x.client?', '+tU(esc(x.client)):''}</b>${x===ord?' (открыт)':''}<br><span class="small">${dat(x.date)}${x.items.length?'. '+x.items.map(i=>iName(i)+(i.q>1?' × '+i.q:'')).join(', '):''}</span></span><b>${nf(total(x))} ₸</b></div><div class="b"><select aria-label="Состояние заказа № ${x.num}">${ST.map((s,i)=>`<option value="${i}"${x.st===i?' selected':''}>${s}</option>`).join('')}</select><button type="button" data-a="open">Открыть</button><button type="button" data-a="copy">Копия</button><button type="button" data-a="del">Удалить</button></div></div>`).join(''):'<p>Пока пусто. Настройте изделие и нажмите «Добавить это изделие в заказ».</p>';if(!$('dlg').open)$('dlg').showModal()}
+const openOrd=x=>{ord=x;ed=null;const i=x.items.find(i=>!i.fig);if(i){ed=i.u;env.c1=i.c1;env.c2=i.c2;cols();setState(i.id,i.o)}saveOrd();ordForm();$('dlg').close();if(mob)tab('save')};
 $('toorders').onclick=ordList;$('dlgx').onclick=()=>$('dlg').close();$('onew').onclick=()=>{ord=newOrd();ed=null;saveOrd();ordForm();$('dlg').close()};
 $('olist').onchange=e=>{const x=orders.find(x=>x.id===e.target.closest('.or').dataset.id);x.st=+e.target.value;saveOrd()};
 $('olist').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=orders.find(x=>x.id===b.closest('.or').dataset.id),a=b.dataset.a;if(a==='open')openOrd(x);
   if(a==='copy'){const c=sanOrd({...JSON.parse(JSON.stringify(x)),id:uid(),num:newOrd().num,date:Date.now(),st:0});c.items.forEach(i=>i.u=uid());orders.unshift(c);openOrd(c)}
   if(a==='del'){if(b.dataset.sure){orders=orders.filter(k=>k!==x);if(x===ord){ord=newOrd();ed=null;ordForm()}saveOrd();ordList()}else{b.dataset.sure=1;b.textContent='Точно удалить?';b.style.color='var(--red)'}}};
 const ds=()=>new Date().toLocaleDateString('sv-SE');
-$('oexp').onclick=()=>{const f='temir-zakazy-'+ds()+'.json',b=new Blob([JSON.stringify({temir:1,orders,env,firm,pats:UP})],{type:'application/json'});if(inClaude)give(f,b,'Копия сохранена.');else put(f,b);$('osay').textContent='Копия: '+f};
+$('oexp').onclick=async()=>{const{figs,left}=await TS.packFigs(orders),f='temir-zakazy-'+ds()+'.json',b=new Blob([JSON.stringify({temir:1,orders,env:{...lsGet('temir-env'),...env},firm,pats:UP,figs})],{type:'application/json'});if(inClaude)give(f,b,'Копия сохранена.');else put(f,b);$('osay').textContent=left?`Копия: ${f}. Большие фигуры не вошли, их осталось: ${left}.`:'Копия: '+f};
 $('oimp').onclick=()=>$('ofile').click();
-$('ofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d?.temir&&Array.isArray(d.pats)){const have=new Set(UP.map(q=>q.id));loadPats(d.pats.filter(q=>!have.has(q?.id)));savePats()}if(!d?.temir||!Array.isArray(d.orders))throw 0;let n=0;for(const r of d.orders){const x=sanOrd(r),i=orders.findIndex(k=>k.id===x.id);if(i<0){if(orders.some(k=>k.num===x.num))x.num=newOrd().num;orders.push(x);n++}}
+$('ofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d?.temir&&Array.isArray(d.pats)){const have=new Set(UP.map(q=>q.id));loadPats(d.pats.filter(q=>!have.has(q?.id)));savePats()}if(!d?.temir||!Array.isArray(d.orders))throw 0;await TS.unpackFigs(d.figs);if(d.env&&typeof d.env==='object'&&!lsGet('temir-env')){loadEnv(d.env);clean();const o={};for(const k in d.env)if(/^[a-z_0-9.]{1,12}$/i.test(k)&&Number.isFinite(+d.env[k]))o[k]=+d.env[k];TS.saveEnv({...o,...env});envForm();cols();G3?.paint();update()}let n=0;for(const r of d.orders){const x=sanOrd(r),i=orders.findIndex(k=>k.id===x.id);if(i<0){if(orders.some(k=>k.num===x.num))x.num=newOrd().num;orders.push(x);n++}else if(d.from==='qabat'){const t=orders[i],a=x.items.filter(k=>k.fig&&!t.items.some(q=>q.u===k.u));if(a.length){t.items.push(...a);n++;if(t===ord)ordForm()}}}
     if(!firm.name&&d.firm){for(const[k]of FIRM)firm[k]=str(d.firm[k]);lsSet('temir-firm',firm);firmForm()}saveOrd();ordList();$('osay').textContent=`Загружено новых заказов: ${n}. Те, что уже были, не изменены.`}catch{$('osay').textContent='Это не копия заказов Темір Ою.'}};
 function firmForm(){const d=lsGet('temir-firm');if(d)for(const[k]of FIRM)firm[k]=str(d[k]);$('firm').innerHTML=FIRM.map(([k,n])=>`<label>${n}<input type="text" id="fm-${k}" maxlength="200" value="${esc(firm[k])}"></label>`).join('')}
 $('firm').onsubmit=e=>e.preventDefault();$('firm').oninput=e=>{firm[e.target.id.slice(3)]=e.target.value;lsSet('temir-firm',firm)};
@@ -10750,7 +11007,7 @@ $('pfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
 let opT;$('pth').oninput=$('psm').oninput=()=>{clearTimeout(opT);opT=setTimeout(opDraw,60)};
 $('pdlg').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.pc){OP.dark=b.dataset.pc==='1';press('pc',b.dataset.pc);opDraw()}if(b?.dataset.pm){OP.one=b.dataset.pm==='1';press('pm',b.dataset.pm);opDraw()}});
 $('pok').onclick=()=>{if(!OP?.r)return;const r=sanPat({...OP.r,n:$('pname').value});if(!r)return;addPat(r);if(!savePats()){UP=UP.filter(q=>q!==r);delete PAT[r.id];savePats();$('pmsg').textContent='Не хватило места в памяти браузера. Удалите старые свои узоры.';return}o.pat=r.id;o.web=0;form();update();grid();$('pdlg').close()};
-const delPat=()=>{const id=o.pat;if([ord,...orders].some(x=>x.items.some(i=>i.o.pat===id)))return'Этот узор стоит в заказе, удалить нельзя.';UP=UP.filter(q=>q.id!==id);savePats();for(const k in kept)if(kept[k].pat===id)kept[k].pat='muiz';o.pat=start(cur).pat;delete PAT[id];form();update();grid();return''};
+const delPat=()=>{const id=o.pat;if([ord,...orders].some(x=>x.items.some(i=>i.o?.pat===id)))return'Этот узор стоит в заказе, удалить нельзя.';UP=UP.filter(q=>q.id!==id);savePats();for(const k in kept)if(kept[k].pat===id)kept[k].pat='muiz';o.pat=start(cur).pat;delete PAT[id];form();update();grid();return''};
 
 // ===== Примерка на фото =====
 const FT={img:null,q:null,mode:'4',x:0,y:0,k:1,az:0,el:8,br:100,flat:null,ty:''};let F3=null,fraf=0,fdrag=null;const fptr=new Map(),fsay=t=>$('fsay').textContent=t;
@@ -10781,6 +11038,18 @@ $('fsend').hidden=$('sendjpg').hidden;$('fsend').onclick=async()=>{try{await nav
 $('fkp').onclick=()=>{const x=edItem();if(!x)return fsay('Сначала добавьте изделие в заказ кнопкой «Добавить это изделие в заказ».');if(JSON.stringify(san(cur,x.o))!==JSON.stringify(san(cur,o))||x.c1!==env.c1||x.c2!==env.c2)return fsay('Изделие в заказе ещё старое. Сначала нажмите «Сохранить изменения в заказе».');
   const c=document.createElement('canvas'),k=Math.min(1,1100/Math.max(FT.w,FT.h)),was=x.ph;fcomp(c,Math.round(FT.w*k),Math.round(FT.h*k),false);x.ph=c.toDataURL('image/jpeg',.74);if(!saveOrd()){x.ph=was;saveOrd();return fsay('Не хватило места в памяти браузера. Фото в КП не поставлено.')}ordForm();fsay('Фото стоит в КП. Чтобы вернуть обычную картинку, нажмите «Сохранить изменения в заказе».')};
 
+// ===== Общая память с Темір Қабат =====
+const iName=i=>i.fig?tU(esc(i.name)):findCat(i.id).n,edKey=()=>JSON.stringify([lsGet('temir-orders'),lsGet('temir-open')]);let lastKey='';
+function syncOrd(){const k=edKey();if(k===lastKey)return;lastKey=k;const l=lsGet('temir-orders'),id=lsGet('temir-open'),was=ord;orders=Array.isArray(l)?l.map(sanOrd):[];ord=orders.find(x=>x.id===id)||(was&&was.id===id&&!full(was)?was:newOrd());if(ord.id!==was?.id||!ord.items.some(i=>i.u===ed))ed=null;$('toorders').textContent='Мои заказы'+(orders.length?` (${orders.length})`:'');ordForm();if($('dlg').open)ordList()}
+function syncEnv(){const d=lsGet('temir-env'),was=JSON.stringify(env);loadEnv(d);clean();if(JSON.stringify(env)===was)return;envForm();cols();G3?.paint();update()}
+const syncAll=()=>{syncEnv();syncOrd()};addEventListener('storage',e=>{if(e.key==='temir-env')syncEnv();if(e.key==='temir-orders'||e.key==='temir-open')syncOrd()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAll()});
+async function kpFig(d,i){const w=430,h=300,L=tT(i.desc),tw=d.W-2*d.m-w-30;d.font(21);const H=Math.max(h,130+d.wrap(L,tw).length*21*1.36);d.need(H+40);d.line();d.gap(18);const y=d.y,X=d.m+w+30;drawPic(d,null,d.m,y,w,h);if(i.pic)try{const p=await loadImg(i.pic),k=Math.min(w/p.width,h/p.height);d.x.drawImage(p,d.m+(w-p.width*k)/2,y+(h-p.height*k)/2,p.width*k,p.height*k)}catch{}
+  let q=y;q+=d.text(tU(i.name),{x:X,w:tw,z:28,b:2,y:q})+6;q+=d.text(L,{x:X,w:tw,z:21,y:q,raw:true})+12;d.text(`${nf(i.q)} шт. × ${nf(i.price)} ₸ = ${nf(i.q*i.price)} ₸`,{x:X,w:tw,z:25,b:1,y:q});d.y=Math.max(y+h,q+36)+18}
+function shopFig(d,i,ix,p){if(ix)d.add();else d.gap(20);d.need(510);d.line();d.gap(14);d.text(`${ix+1}. ${tU(i.name)}, ${nf(i.q)} шт.`,{z:32,b:2});d.gap(10);const y=d.y,w=570,h=400;drawPic(d,null,d.m,y,w,h);if(p){const k=Math.min(w/p.width,h/p.height);d.x.drawImage(p,d.m+(w-p.width*k)/2,y+(h-p.height*k)/2,p.width*k,p.height*k)}
+  const a=d.text(i.desc,{x:d.m+w+24,w:d.W-2*d.m-w-24,z:20,y});d.text('Чертёж DXF этой фигуры скачайте в Темір Қабат.',{x:d.m+w+24,w:d.W-2*d.m-w-24,z:20,b:1,y:y+a+12});d.y=y+h+20;if(i.q>1)d.text(`Ниже всё на 1 изделие. Повторить ${nf(i.q)} раз.`,{z:23,b:1,c:'#b3202f'});
+  const rows=[];for(const l of i.shop.replace(/\r/g,'').split('\n').slice(2)){const c=l.trim().split('\t');if(c.length>3)rows.push([c[0],c[1].replace(/ мм$/,''),c[2].replace(/^лист /,''),c[3].startsWith('БЕЗ')?'сварить':c[3]]);else if(l.trim())d.text(l.trim(),{z:/^[А-ЯЁ]{5}/.test(l)?22:18,b:/^[А-ЯЁ]{5}/.test(l)?1:0});else d.gap(10)}
+  if(rows.length){const n=Math.ceil(rows.length/2),H=[['Деталь',1.1],['Размер, мм',1.5],['Лист',.8],['Шпильки',2.4]];d.gap(8);d.table([...H,...H],Array.from({length:n},(_,k)=>[...rows[k],...(rows[k+n]||['','','',''])]),17)}}
+
 // ===== PDF: страницы рисуем на холсте, поэтому казахские буквы и шрифты всегда на месте =====
 class Doc{constructor(foot){this.W=1240;this.H=1754;this.m=80;this.k=1.6;this.foot=foot;this.pages=[];this.add()}
   add(){const c=document.createElement('canvas');c.width=this.W*this.k;c.height=this.H*this.k;const x=this.x=c.getContext('2d');x.scale(this.k,this.k);x.fillStyle='#fff';x.fillRect(0,0,this.W,this.H);x.textBaseline='alphabetic';this.pages.push(c);this.y=this.m}
@@ -10802,7 +11071,7 @@ const colN=c=>Object.keys(PAL).find(k=>PAL[k]===c)?.toLowerCase()||c,prodPic=(M,
 const drawPic=(d,p,x,y,w,h)=>{d.x.fillStyle='#f7f3f1';d.x.fillRect(x,y,w,h);if(p)d.x.drawImage(p,x,y,w,h)};
 const head=(d,t,x)=>{const y0=d.y;d.text(firm.name?tU(firm.name):'Темір Ою',{z:34,b:2,c:'#b3202f',w:600});const l=d.y;const r=[tU(firm.tel),tU(firm.adr),firm.bin&&'БИН/ИИН '+tU(firm.bin)].filter(Boolean).join('\n');let rh=0;if(r)rh=d.text(r,{x:d.m+620,w:d.W-2*d.m-620,z:20,a:'right',y:y0+4});d.y=Math.max(l,y0+rh)+22;d.line('#b3202f',4);d.gap(26);d.text(`${t} № ${x.num}`,{z:40,b:2});d.text('от '+dat(Date.now()),{z:22,c:'#74474b'});d.gap(10);for(const[n,v]of[['Клиент',x.client],['Телефон',x.tel],['Адрес',x.adr]])if(v)d.text(`${n}: ${tU(v)}`,{z:22})};
 async function pdfKP(x){await fontsReady();const d=new Doc(tU([firm.name,firm.tel].filter(Boolean).join(', ')));head(d,'Коммерческое предложение',x);d.gap(20);
-  for(const i of x.items){const c=findCat(i.id),{M,R}=evalItem(c,i.o),T=TYPE[c.ty],w=430,h=300;
+  for(const i of x.items){if(i.fig){await kpFig(d,i);continue}const c=findCat(i.id),{M,R}=evalItem(c,i.o),T=TYPE[c.ty],w=430,h=300;
     const L=[T.f.map(([k,n])=>`${n}: ${nf(i.o[k])} мм`).join('\n'),i.o.pat==='taza'?'':'Узор: '+PAT[i.o.pat].n,...(i.o.lines?['Надпись: '+tU(i.o.lines.map(l=>l.s).join(' / '))]:[]),'Лист: '+n1(i.o.t)+' мм',i.o.pnt?`Порошковая покраска: ${i.c1===i.c2?colN(i.c1):M.tubes.length?`рама ${colN(i.c1)}, лист ${colN(i.c2)}`:colN(i.c2)}`:'Без покраски','Вес: около '+nf(Math.max(1,R.lkg+R.tkg))+' кг'].filter(Boolean).join('\n');
     d.font(21);const tw=d.W-2*d.m-w-30,th=60+d.wrap(tT(L),tw).length*21*1.36+70,H=Math.max(h,th);d.need(H+40);d.line();d.gap(18);const y=d.y;drawPic(d,prodPic(M,i,w*2,h*2),d.m,y,w,h);const X=d.m+w+30;let q=y;q+=d.text(c.n,{x:X,w:tw,z:28,b:2,y:q})+6;q+=d.text(L,{x:X,w:tw,z:21,y:q})+12;
     d.text(`${nf(i.q)} шт. × ${nf(i.price)} ₸ = ${nf(i.q*i.price)} ₸`,{x:X,w:tw,z:25,b:1,y:q});d.y=Math.max(y+h,q+36)+18;if(i.ph){let p=null;try{p=await loadImg(i.ph)}catch{}if(p){const W=d.W-2*d.m,k=Math.min(W/p.width,590/p.height),w2=p.width*k,h2=p.height*k;d.need(h2+24);d.x.drawImage(p,d.m+(W-w2)/2,d.y,w2,h2);d.y+=h2+20}}}
@@ -10811,8 +11080,9 @@ async function pdfKP(x){await fontsReady();const d=new Doc(tU([firm.name,firm.te
   const pre=Math.round(total(x)*x.pre/100);d.text([x.days?`Срок изготовления: ${x.days} рабочих дней${x.pre?' после предоплаты':''}.`:'',x.pre?`Предоплата ${n1(x.pre)}%: ${nf(pre)} ₸${x.pre<100?`, остаток ${nf(total(x)-pre)} ₸ при получении`:''}.`:'',!x.ship&&!x.inst?'Доставка и монтаж в цену не входят.':!x.ship?'Доставка в цену не входит.':!x.inst?'Монтаж в цену не входит.':'','Цена действует 7 дней. Точные размеры подтверждаются после замера.',tU(firm.txt)].filter(Boolean).join('\n'),{z:22});
   return d.pdf()}
 async function pdfShop(x){await fontsReady();const d=new Doc('Цех, заказ № '+x.num);head(d,'Лист для цеха, заказ',x);if(x.days)d.text(`Срок: ${x.days} рабочих дней`,{z:22});if(x.memo){d.gap(8);d.text('Заметка: '+tU(x.memo),{z:24,b:1,c:'#b3202f'})}
+  const im=new Map();for(const i of x.items)if(i.fig&&i.pic)try{im.set(i,await loadImg(i.pic))}catch{}
   const P2=(pts,f)=>{pts.forEach((q,i)=>d.x[i?'lineTo':'moveTo'](...f(q)));d.x.closePath()};
-  x.items.forEach((i,ix)=>{const c=findCat(i.id),{M,R}=evalItem(c,i.o),T=TYPE[c.ty],w=620,h=400;if(ix)d.add();else d.gap(20);d.need(h+110);d.line();d.gap(14);d.text(`${ix+1}. ${c.n}, ${nf(i.q)} шт.`,{z:32,b:2});d.gap(10);const y=d.y;drawPic(d,prodPic(M,i,w*2,h*2),d.m,y,w,h);
+  x.items.forEach((i,ix)=>{if(i.fig)return shopFig(d,i,ix,im.get(i));const c=findCat(i.id),{M,R}=evalItem(c,i.o),T=TYPE[c.ty],w=620,h=400;if(ix)d.add();else d.gap(20);d.need(h+110);d.line();d.gap(14);d.text(`${ix+1}. ${c.n}, ${nf(i.q)} шт.`,{z:32,b:2});d.gap(10);const y=d.y;drawPic(d,prodPic(M,i,w*2,h*2),d.m,y,w,h);
     const op=[...(T.opt||[]).filter(q=>!q[3]||q[3](i.o)),...(T.g||[]).filter(q=>!q[6]||q[6](i.o)).map(g=>[g[0],g[1],0])].map(([k,n,v])=>`${n}: ${v?v.find(q=>q[0]===i.o[k])?.[1]:n1(i.o[k])}`);
     d.text([...T.f.map(([k,n])=>`${n}: ${nf(i.o[k])} мм`),i.o.pat==='taza'?'':'Узор: '+PAT[i.o.pat].n,`Лист: ${n1(i.o.t)} мм`,...op,i.o.pnt?`Покраска ${n1(R.m2)} м², рама ${colN(i.c1)}, лист ${colN(i.c2)}`:'Без покраски',`Вес 1 шт.: ${n1(R.lkg+R.tkg)} кг`].filter(Boolean).join('\n'),{x:d.m+w+24,w:d.W-2*d.m-w-24,z:19,y});d.y=y+h+14;
     if(i.q>1)d.text(`Ниже всё на 1 изделие. Повторить ${nf(i.q)} раз.`,{z:23,b:1,c:'#b3202f'});
