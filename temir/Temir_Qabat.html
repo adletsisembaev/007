@@ -50,7 +50,7 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#e9e6e3}
 <div class="f"><label for="size">Самая длинная сторона, мм</label><input class="calc" type="number" id="size" value="1000" min="50" max="10000"></div><p class="s" id="dims"></p>
 <div class="f"><label for="t">Толщина металла, мм</label><input class="calc" type="number" id="t" value="3" min="0.5" max="30" step="0.5"></div><div class="f"><label for="gap">Зазор между слоями, мм</label><input class="calc" type="number" id="gap" value="12" min="0" max="200"></div>
 <p>Как резать на слои</p><div class="row"><button data-ax="0" aria-pressed="false">Поперёк</button><button data-ax="1" aria-pressed="false">Вдоль</button><button data-ax="2" aria-pressed="true">Лёжа</button></div>
-<label id="wsL"><input type="checkbox" id="ws" checked> Колёса отдельно, из круглых дисков<br><small>Для резки поперёк, с подставкой. Кузов встанет на стойки.</small></label><button type="button" id="wed" class="wide" hidden>Изменить колёса: размер, место, цвет</button><details><summary>Лист, шпильки, поворот</summary><div class="f"><label for="sw">Лист, длина, мм</label><input class="calc" type="number" id="sw" value="3000" min="200" max="12000"></div><div class="f"><label for="sh">Лист, ширина, мм</label><input class="calc" type="number" id="sh" value="1500" min="200" max="3000"></div><div class="f"><label for="sgap">Между деталями на листе, мм</label><input class="calc" type="number" id="sgap" value="5" min="0" max="50"></div><div class="f"><label for="hole">Отверстие под шпильку, мм<br><small>М6 = 6,5; М8 = 8,5</small></label><input class="calc" type="number" id="hole" value="6.5" min="2" max="40" step="0.5"></div><div class="f"><label for="edge">От отверстия до края, мм</label><input class="calc" type="number" id="edge" value="4" min="1" max="50"></div>
+<label><input type="checkbox" id="solid"> Сплошная внутри, без салона<br><small>Убирает сиденья и мелочь внутри, висячие куски закрепляет.</small></label><br><label id="wsL"><input type="checkbox" id="ws" checked> Колёса отдельно, из круглых дисков<br><small>Для резки поперёк или вдоль, с подставкой. Кузов встанет на стойки.</small></label><button type="button" id="wed" class="wide" hidden>Изменить колёса: размер, место, цвет</button><details><summary>Лист, шпильки, поворот</summary><div class="f"><label for="sw">Лист, длина, мм</label><input class="calc" type="number" id="sw" value="3000" min="200" max="12000"></div><div class="f"><label for="sh">Лист, ширина, мм</label><input class="calc" type="number" id="sh" value="1500" min="200" max="3000"></div><div class="f"><label for="sgap">Между деталями на листе, мм</label><input class="calc" type="number" id="sgap" value="5" min="0" max="50"></div><div class="f"><label for="hole">Отверстие под шпильку, мм<br><small>М6 = 6,5; М8 = 8,5</small></label><input class="calc" type="number" id="hole" value="6.5" min="2" max="40" step="0.5"></div><div class="f"><label for="edge">От отверстия до края, мм</label><input class="calc" type="number" id="edge" value="4" min="1" max="50"></div>
 <div class="f"><label for="thin">Тонкая шпилька, отверстие, мм<br><small>М4 = 4,5; М3 = 3,5</small></label><input class="calc" type="number" id="thin" value="4.5" min="2" max="20" step="0.5"></div><label><input type="checkbox" id="thinOn" checked> Тонкие шпильки для мелких деталей</label><br>
 <label><input type="checkbox" id="fill"> Заполнить пустоты внутри</label><p>Повернуть вещь на 90°</p><div class="row"><button data-rot="0">Набок</button><button data-rot="1">Вперёд</button><button data-rot="2">По кругу</button></div></details>
 <h2>3. Подставка</h2><div class="f w"><label for="bk">Форма плиты</label><select id="bk"><option value="rect">Прямоугольная</option><option value="oval">Овальная</option><option value="no">Без подставки</option></select></div>
@@ -212,6 +212,9 @@ meshoptimizer: Copyright (c) 2016-2024 Arseny Kapoulkine, MIT License
 Пример|Мысал
 Лошадь|Жылқы
 Машина|Көлік
+Сплошная внутри, без салона|Іші тұтас, салонсыз
+Убирает сиденья и мелочь внутри, висячие куски закрепляет.|Ішіндегі орындықтар мен ұсақ бөлшектерді алып тастайды, ілініп тұрған бөліктерді бекітеді.
+Убраны куски, которые не за что закрепить: {} шт.|Бекітетін жері жоқ бөліктер алынды: {} дана.
 Подходят Blender (.blend), 3ds Max (.max, .3ds), FBX, OBJ, GLB, glTF, STL, DAE, PLY, 3MF, LWO и архив ZIP. Можно перетащить в окно.|Blender (.blend), 3ds Max (.max, .3ds), FBX, OBJ, GLB, glTF, STL, DAE, PLY, 3MF, LWO және ZIP мұрағаты жарайды. Терезеге сүйреп әкелуге болады.
 Если модель состоит из нескольких файлов, выберите их сразу все.|Модель бірнеше файлдан тұрса, бәрін бірден таңдаңыз.
 Вещь лежит на боку? Поверните на 90°|Зат қырынан жатыр ма? 90° бұрыңыз
@@ -578,7 +581,7 @@ ZIP повреждён или скачан не полностью.|ZIP бүлі
 Болты и гайки крепления|Бекіту болттары мен гайкалары
 Внедорожник|Жол талғамайтын көлік
 Колёса отдельно, из круглых дисков|Дөңгелектер бөлек, домалақ дискілерден
-Для резки поперёк, с подставкой. Кузов встанет на стойки.|Көлденең кесуге, тұғырмен. Шанақ тіреуіштерге тұрады.
+Для резки поперёк или вдоль, с подставкой. Кузов встанет на стойки.|Көлденең немесе бойлай кесуге, тұғырмен. Шанақ тіреуіштерге тұрады.
 Окна, фары, решётка и зеркала|Терезе, шам, тор және айна
 Кузов: {} креплений|Шанақ: {} бекіткіш
 Колёса: {} шт, у каждого {} шипа. Вставить в пазы и приварить снизу.|Дөңгелек: {} дана, әрқайсысында {} тіс. Ойықтарға салып, астынан дәнекерлеңіз.
@@ -683,7 +686,7 @@ window.TS=(()=>{
   async function packFigs(orders){const figs={};let size=0,left=0;for(const k of new Set(orders.flatMap(o=>o.items.filter(i=>i.fig).map(i=>i.f)))){let m;try{m=await figGet(k)}catch{}if(!m)continue;const v=[b64(Float32Array.from(m.V)),b64(Uint32Array.from(m.F))];if(size+v[0].length+v[1].length>4e7){left++;continue}size+=v[0].length+v[1].length;figs[k]=v}return{figs,left}}
   async function unpackFigs(figs){for(const k in figs||{})try{if(!/^[a-z0-9]{4,40}$/.test(k)||await figGet(k))continue;const m={V:Float64Array.from(un(figs[k][0],Float32Array)),F:un(figs[k][1],Uint32Array),ts:Date.now()};if(okMesh(m))await figPut(k,m)}catch{}}
   const str=(v,n)=>String(v??'').slice(0,n),num=(v,d=0)=>Number.isFinite(+v)&&+v>=0?Math.min(1e13,+v):d,id=v=>/^[a-z0-9]{1,40}$/.test(str(v,41))?str(v,41):'';
-  function sanFig(i){if(!i?.fig||!id(i.u)||!/^[a-z0-9]{4,40}$/.test(i.f))return null;const p={},q=i.p&&typeof i.p==='object'?i.p:{};for(const k of['size','t','gap','sw','sh','sgap','hole','edge','thin','bt','bm','ba','axis','thinOn','fill','hrs','fl','fn','fp','ws','gf','gw','gb'])if(Number.isFinite(+q[k])&&q[k]!==null)p[k]=+q[k];p.bk=['rect','oval','no'].includes(q.bk)?q.bk:'no';p.fx=q.fx==='bolt'?'bolt':'weld';if(Array.isArray(q.wh))p.wh=q.wh.slice(0,8).map(w=>({x:+w?.x,z:+w?.z,r:+w?.r,...(/^#[0-9a-f]{6}$/i.test(String(w?.c))?{c:String(w.c).toLowerCase(),g:+w.g?1:0}:{})})).filter(w=>[w.x,w.z,w.r].every(Number.isFinite)&&w.r>0&&w.r<1);if(Array.isArray(q.w0))p.w0=q.w0.slice(0,8).map(w=>({x:+w?.x,z:+w?.z,r:+w?.r})).filter(w=>[w.x,w.z,w.r].every(Number.isFinite)&&w.r>0&&w.r<1);for(const k of['cf','cw','cb'])if(/^#[0-9a-f]{6}$/i.test(q[k]))p[k]=q[k].toLowerCase();p.axis=[0,1,2].includes(p.axis)?p.axis:2;p.own=Array.isArray(q.own)?q.own.slice(0,400).map(r=>({x:+r?.x,y:+r?.y,a:+r?.a,b:+r?.b,thin:r?.thin?1:0})).filter(r=>[r.x,r.y,r.a,r.b].every(Number.isFinite)):null;
+  function sanFig(i){if(!i?.fig||!id(i.u)||!/^[a-z0-9]{4,40}$/.test(i.f))return null;const p={},q=i.p&&typeof i.p==='object'?i.p:{};for(const k of['size','t','gap','sw','sh','sgap','hole','edge','thin','bt','bm','ba','axis','thinOn','fill','solid','hrs','fl','fn','fp','ws','gf','gw','gb'])if(Number.isFinite(+q[k])&&q[k]!==null)p[k]=+q[k];p.bk=['rect','oval','no'].includes(q.bk)?q.bk:'no';p.fx=q.fx==='bolt'?'bolt':'weld';if(Array.isArray(q.wh))p.wh=q.wh.slice(0,8).map(w=>({x:+w?.x,z:+w?.z,r:+w?.r,...(/^#[0-9a-f]{6}$/i.test(String(w?.c))?{c:String(w.c).toLowerCase(),g:+w.g?1:0}:{})})).filter(w=>[w.x,w.z,w.r].every(Number.isFinite)&&w.r>0&&w.r<1);if(Array.isArray(q.w0))p.w0=q.w0.slice(0,8).map(w=>({x:+w?.x,z:+w?.z,r:+w?.r})).filter(w=>[w.x,w.z,w.r].every(Number.isFinite)&&w.r>0&&w.r<1);for(const k of['cf','cw','cb'])if(/^#[0-9a-f]{6}$/i.test(q[k]))p[k]=q[k].toLowerCase();p.axis=[0,1,2].includes(p.axis)?p.axis:2;p.own=Array.isArray(q.own)?q.own.slice(0,400).map(r=>({x:+r?.x,y:+r?.y,a:+r?.a,b:+r?.b,thin:r?.thin?1:0})).filter(r=>[r.x,r.y,r.a,r.b].every(Number.isFinite)):null;
     return{u:i.u,fig:1,id:'qabat',f:i.f,name:str(i.name,80)||'Фигура',q:Math.max(1,Math.min(9999,Math.round(num(i.q,1)))),price:num(i.price),cost:num(i.cost),desc:str(i.desc,1000),shop:str(i.shop,60000),pic:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{100,900000}$/.test(i.pic)?i.pic:'',p}}
   addEventListener('storage',e=>{if(e.key==='temir-lang'&&(e.newValue==='kk'||e.newValue==='ru')&&e.newValue!==tLang())setLang(e.newValue)});
   return{get,set,saveEnv,figGet,figPut,figDel,figKeys,packFigs,unpackFigs,okMesh,sanFig,num,uid:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7)}})();
@@ -4913,6 +4916,36 @@ var Ca = [
   [0, 2],
   [0, 1],
 ];
+// ===== Сплошная фигура: оболочка заливается целиком, салон и сиденья внутри пропадают =====
+function solidLayer(T, F, box, u, d) {
+  const c = Math.max(3, 0.012 * Math.max(...box.d)), simp = (p) => xd(p, 0.12), C = _n, off = new C.ClipperOffset(2, 40);
+  for (const p of T) if (p.length > 2) off.AddPath(Bh(simp(p)), C.JoinType.jtRound, C.EndType.etClosedLine);
+  for (const p of F) if (p.length > 1) off.AddPath(Bh(p.length > 2 ? simp(p) : p), C.JoinType.jtRound, C.EndType.etOpenRound);
+  let o = []; off.Execute(o, c * Ur); o = o.filter((p) => C.Clipper.Orientation(p)); if (!o.length) return [];
+  const b = new C.ClipperOffset(2, 40), r = []; b.AddPaths(o, C.JoinType.jtRound, C.EndType.etClosedPolygon); b.Execute(r, -c * Ur);
+  return C.Clipper.CleanPolygons(r, 0.02 * Ur).filter((p) => p.length > 2).map(zh).filter((p) => Di(p) > 0).map((o) => ({ o, h: [] }));
+}
+// куски, которые не дотянулись ни до одной шпильки: соединяем перемычкой со своим слоем, иначе убираем
+function tieLoose(n) {
+  const P = n.parts, id = new Map(P.map((p, i) => [p, i])), I = P.map((_, i) => i), w = (i) => (I[i] === i ? i : (I[i] = w(I[i]))), on = new Map();
+  for (const p of P) for (const r of p.rods) { const f = on.get(r); if (f === undefined) on.set(r, id.get(p)); else I[w(id.get(p))] = w(f); }
+  const A = new Map(); for (const p of P) { const k = w(id.get(p)); A.set(k, (A.get(k) || 0) + p.area); } const main = [...A].sort((a, b) => b[1] - a[1])[0]?.[0], isM = (p) => w(id.get(p)) === main, lim = 0.06 * Math.max(...n.box.d), W = Math.max(12, n.t * 3), best = new Map();
+  for (const l of byLayer(n)) { const M = l.filter(isM); if (!M.length) continue; for (const p of l) { if (isM(p)) continue; const k = w(id.get(p)); for (const m of M) { let B = null; const st = (a) => Math.max(1, Math.floor(a.length / 160)); for (let i = 0; i < p.o.length; i += st(p.o)) for (let j = 0; j < m.o.length; j++) { const a = m.o[j], b = m.o[(j + 1) % m.o.length], q = p.o[i], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))), x = a[0] + t * dx, y = a[1] + t * dy, D = Math.hypot(q[0] - x, q[1] - y); if (!B || D < B.D) B = { D, q, x, y }; } if (B && B.D < lim && (!best.has(k) || B.D < best.get(k).D)) best.set(k, { ...B, p, m }); } } }
+  let ch = 0; const gone = new Set();
+  for (const { q, x, y, D, p, m } of best.values()) { if (gone.has(p) || gone.has(m)) continue; const ux = D > 0.01 ? (x - q[0]) / D : 1, uy = D > 0.01 ? (y - q[1]) / D : 0, e = Math.min(14, W), a = [q[0] - ux * e, q[1] - uy * e], b = [x + ux * e, y + uy * e], vx = (-uy * W) / 2, vy = (ux * W) / 2, r = polyOp(_n.ClipType.ctUnion, [p.o, m.o], [[[a[0] + vx, a[1] + vy], [b[0] + vx, b[1] + vy], [b[0] - vx, b[1] - vy], [a[0] - vx, a[1] - vy]]]).filter((g) => Di(g) > 0).sort((a, b) => Di(b) - Di(a)); if (r.length !== 1) continue; m.o = r[0]; m.h = [...m.h, ...p.h]; m.area = Di(m.o) - m.h.reduce((s, h) => s + Math.abs(Di(h)), 0); m.tab = (m.tab || 0) + (p.tab || 0); if (p.foot) m.foot = p.foot; for (const f of n.fix || []) if (f.p === p) f.p = m; delete m.ins; gone.add(p); ch++; }
+  // своего слоя рядом нет (зеркало сбоку от двери): вытягиваем лапку до соседнего слоя кузова, через неё пройдёт шпилька
+  const H = rset(), k = Math.max(H.hole / 2 + H.edge, H.thin / 2 + H.tedge) + Math.max(1.5, 0.003 * Math.max(...n.box.d)), add = [], tied = new Set([...best].filter(([, b]) => gone.has(b.p)).map(([q]) => q));
+  for (const g of new Set(P.map((p) => w(id.get(p))))) { if (g === main || tied.has(g)) continue; let B = null; const G = P.filter((p) => w(id.get(p)) === g && !gone.has(p)); for (const p of G) for (const dir of [-1, 1]) for (let j = 1; j <= 4; j++) { const l = (byLayer(n)[p.s + dir * j] || []).filter((m) => isM(m) && !gone.has(m)); if (!l.length) continue; const b = q_bb2(p.o), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; for (const m of l) for (const c of Md(m, -k)) for (let i = 0; i < c.length; i++) { const e = c[(i + 1) % c.length], N = Math.max(1, Math.ceil(Math.hypot(e[0] - c[i][0], e[1] - c[i][1]) / 4)); for (let z = 0; z < N; z++) { const x = c[i][0] + ((e[0] - c[i][0]) * z) / N, y = c[i][1] + ((e[1] - c[i][1]) * z) / N, D = Math.hypot(Math.max(0, b[0] - x, x - b[2]), Math.max(0, b[1] - y, y - b[3])), q = D + 12 * j + 0.02 * Math.hypot(x - cx, y - cy); if (D < lim * 1.4 && (!B || q < B.q)) B = { q, x, y, p, dir, j, cx, cy }; } } break; }
+    if (!B) continue; const { p, x, y, dir, j } = B; let q = null; for (const a of p.o) { const D = Math.hypot(a[0] - x, a[1] - y); if (!q || D < q[2]) q = [a[0], a[1], D]; } const ins = inPoly([p.o], x, y), t = [q[0] + (B.cx - q[0]) * 0.3, q[1] + (B.cy - q[1]) * 0.3], L = Math.hypot(t[0] - x, t[1] - y) || 1, vx = (-(t[1] - y) / L) * k, vy = ((t[0] - x) / L) * k, pad = q_circ(x, y, k, 40), arm = [[x + vx, y + vy], [t[0] + vx, t[1] + vy], [t[0] - vx, t[1] - vy], [x - vx, y - vy]], r = polyOp(_n.ClipType.ctUnion, [p.o], ins ? [pad] : [pad, arm]).filter((c) => Di(c) > 0).sort((a, b) => Di(b) - Di(a)); if (r.length !== 1) continue; p.o = r[0]; p.area = Di(p.o) - p.h.reduce((s, h) => s + Math.abs(Di(h)), 0); delete p.ins; for (let i = 1; i < j; i++) add.push({ s: p.s + dir * i, k: 0, o: q_circ(x, y, k, 40), h: [], area: Math.PI * k * k, rods: [] }); ch++; }
+  if (ch) { n.parts = P.filter((p) => !gone.has(p)).concat(add); n.lay = undefined; }
+  return ch;
+}
+function dropLoose(n) { const P = n.parts, id = new Map(P.map((p, i) => [p, i])), I = P.map((_, i) => i), w = (i) => (I[i] === i ? i : (I[i] = w(I[i]))), on = new Map(); for (const p of P) for (const r of p.rods) { const f = on.get(r); if (f === undefined) on.set(r, id.get(p)); else I[w(id.get(p))] = w(f); }
+  const A = new Map(), tot = P.reduce((s, p) => s + p.area, 0); for (const p of P) { const k = w(id.get(p)); A.set(k, (A.get(k) || 0) + p.area); } const M = Math.max(...A.values()), bad = new Set(P.filter((p) => { const a = A.get(w(id.get(p))); return a < M && (a < 0.04 * tot || !p.rods.length) && !p.tab; })); // группа с креплением к плите держится сама
+  for (const p of P) if (p.tab) for (const q of P) if (w(id.get(q)) === w(id.get(p))) bad.delete(q); if (!bad.size) return 0; n.parts = P.filter((p) => !bad.has(p)); n.rods = n.rods.filter((r) => n.parts.some((p) => p.rods.includes(r))); n.rods.forEach((r, i) => (r.id = i + 1)); n.lay = undefined; return bad.size; }
+// после выреза под колёса остаются полоски в пару миллиметров: убираем
+function noSliver(n) { const w = 3.5, out = []; for (const p of n.parts) { const i = Md(p, -w).filter((g) => g.length > 2); if (!i.length) continue; const C = _n, b = new C.ClipperOffset(2, 40), r = []; b.AddPaths(i.map(Bh), C.JoinType.jtRound, C.EndType.etClosedPolygon); b.Execute(r, w * Ur); for (const g of r.map(zh).filter((g) => Di(g) > 60)) { const o = xd(g, 0.05); out.push({ ...p, o, h: p.h, area: Di(o), rods: [], ins: undefined }); } } n.parts = out; n.lay = undefined; reName(n); }
+const reName = (n) => byLayer(n).forEach((l, s) => l.forEach((p, i) => (p.name = s + 1 + (l.length > 1 ? "-" + (i + 1) : ""))));
 function qh(n, t) {
   let { V: e, F: i } = n,
     s = ss(e),
@@ -4983,6 +5016,7 @@ function qh(n, t) {
         let [U, Y] = O(E);
         (Y ? T : F).push(U.map((G) => _[w].get(G)));
       }
+    if (t.solid) { v.push(solidLayer(T, F, s, u, d)); continue; }
     for (; F.length;) {
       let E = F.pop();
       for (;;) {
@@ -5007,11 +5041,11 @@ function qh(n, t) {
   let M = [],
     y = 0;
   v.forEach((w, T) => {
-    S < 0 && w.forEach((N) => N.reverse());
-    let F = yv(
+    S < 0 && !t.solid && w.forEach((N) => N.reverse());
+    let F = (t.solid ? w : yv(
       w.filter((N) => N.length > 2),
       t.fill,
-    )
+    ))
       .map((N) => ({ o: xd(N.o, 0.12), h: N.h.map((O) => xd(O, 0.12)).filter((O) => O.length > 2 && Math.abs(Di(O)) > 12) }))
       .filter((N) => N.o.length > 2);
     F.sort((N, O) => Math.abs(Di(O.o)) - Math.abs(Di(N.o)));
@@ -5707,13 +5741,13 @@ async function Vr(n) {
   await zr("Режу на слои…", async () => {
     if (t !== bd) return;
     (Da(""), (Xt = null), (kt("#res").hidden = !0), yn(".dl").forEach((p) => (p.disabled = !0)), (kn = Hh(Zs, gi("size"))));
-    let e = { axis: La, t: gi("t"), gap: gi("gap"), fill: kt("#fill").checked, minArea: 60 },
+    let e = { axis: La, t: gi("t"), gap: gi("gap"), fill: kt("#fill").checked, solid: kt("#solid").checked, minArea: 60 },
       i = ss(kn.V).d,
       s = Math.floor((i[La] - e.t) / (e.t + e.gap)) + 1;
     if (((kt("#dims").textContent = `Длина ${Math.round(i[0])}, ширина ${Math.round(i[1])}, высота ${Math.round(i[2])} мм`), s > 400))
       throw (kr === "layers" && Fr(), Error(`Получается ${s} слоёв. Увеличьте зазор или толщину, можно до 400.`));
     if (((Xt = qh(kn, e)), !Xt.parts.length)) throw ((Xt = null), Cd(rs), Error("Слоёв не получилось: вещь слишком маленькая для такой толщины."));
-    makeBase(Xt, { kind: kt("#bk").value, t: gi("bt"), m: gi("bm"), ank: +kt("#ba").value, fix: kt("#fx").value, load: +kt("#fl").value, hooks: gi("fn"), posts: kt("#fp").checked });
+    Xt.solid = e.solid; makeBase(Xt, { kind: kt("#bk").value, t: gi("bt"), m: gi("bm"), ank: +kt("#ba").value, fix: kt("#fx").value, load: +kt("#fl").value, hooks: gi("fn"), posts: kt("#fp").checked });
     go = 1;
   });
   if (go && t === bd) await finish(n);
@@ -5724,7 +5758,7 @@ var Ad,
   },
   Id = () => (kt("#uptoT").textContent = `${kt("#upto").value} из ${kt("#upto").max}`);
 yn(".calc").forEach((n) => n.addEventListener("input", Ev));
-for (const k of ["#fill", "#bk", "#ba", "#thinOn", "#fx", "#fl", "#fp", "#ws"]) kt(k).addEventListener("change", () => Vr());
+for (const k of ["#fill", "#solid", "#bk", "#ba", "#thinOn", "#fx", "#fl", "#fp", "#ws"]) kt(k).addEventListener("change", () => Vr());
 kt("#upto").oninput = () => {
   (Id(), kr !== "layers" ? $s("layers") : Fr());
 };
@@ -5770,13 +5804,13 @@ async function ru(n, t, e, solid) {
     e !== void 0 && ((La = e), Hr("[data-ax]", kt(`[data-ax="${e}"]`))),
     (!kt("#sheets").hidden || !kt("#mask").hidden || !kt("#rodv").hidden) && $s("layers"),
     await Vr(!0),
-    !solid && kt("#fill").checked && Xt && Da("Модель не замкнута, поэтому пустоты внутри заполнены. Проверьте слои."));
+    !solid && !kt("#solid").checked && kt("#fill").checked && Xt && Da("Модель не замкнута, поэтому пустоты внутри заполнены. Проверьте слои."));
 }
 yn("[data-ex]").forEach(
   (n) =>
     (n.onclick = async () => {
       const k = n.dataset.ex, an = !!n.closest("#src-animals"), e = await zr("Строю модель…", async () => (await libGet(k)) || (k === "horse" ? Yh("horse") : sampleCar(k)));
-      if (!e) return; kt("#size").value = an ? 1e3 : 600; kt("#gap").value = an ? (k === "horse" ? 12 : 9) : 6; if (an) kt("#hole").value = k === "shark" || k === "dolphin" ? 10.5 : 8.5, kt("#edge").value = 4; Hr("[data-ex]", n); kt("#ws").checked = true;
+      if (!e) return; kt("#size").value = an ? 1e3 : 600; kt("#gap").value = an ? (k === "horse" ? 12 : 9) : 6; if (an) kt("#hole").value = k === "shark" || k === "dolphin" ? 10.5 : 8.5, kt("#edge").value = 4; Hr("[data-ex]", n); kt("#ws").checked = true; kt("#solid").checked = !an;
       const w = ru(e, k, an ? 2 : 0); kt("#oname").value = n.querySelector("span").textContent.trim(); await w;
     }),
 );
@@ -5949,11 +5983,14 @@ const T = async (k) => new Uint8Array(await new Response(new Blob([Uint8Array.fr
 const lib = (n) => (C[n] ||= (async () => { if (n === "assimp") return (await J("aj", "assimpjs"))({ wasmBinary: await T("aw"), print() {}, printErr() {} }); if (n === "draco") return (await J("dj", "DracoDecoderModule"))({ wasmBinary: await T("dw") }); const m = await J("mx", "q3misc"); if (n === "fzstd") return m.fzstd; await m.MeshoptDecoder.ready; return m.MeshoptDecoder; })());
 onmessage = async (e) => { self.B = e.data.B; try { const r = await q3dImport(lib)(e.data.files); postMessage({ r }, [r.s.buffer]); } catch (x) { postMessage({ e: x.ru ? x.message : /memory|allocation|Invalid (typed )?array length/i.test(String(x)) ? "Не хватило памяти. Уменьшите модель в своей программе." : "Модель не прочиталась. Сохраните её как OBJ, FBX или GLB.", d: String(x.stack || x) }); } };`;
   const u = URL.createObjectURL(new Blob([src], { type: "text/javascript" })), w = new Worker(u); let tm; try { return await new Promise((ok, no) => { tm = setTimeout(() => no(Error("Модель читается слишком долго. Упростите её или сохраните как OBJ, FBX или GLB.")), 18e4); w.onmessage = (e) => { if (e.data.r) return ok(e.data.r); console.error(e.data.d); no(Error(e.data.e)); }; w.onerror = () => no(Error("Модель не прочиталась. Сохраните её как OBJ, FBX или GLB.")); w.postMessage({ files, B }, files.map((f) => f.data).filter((d, i, l) => l.indexOf(d) === i)); }); } finally { clearTimeout(tm); w.terminate(); URL.revokeObjectURL(u); } }
+// модель собрана из многих кусков: почти наверняка внутри есть лишнее
+function manyParts(m) { const n = m.V.length / 3, I = new Uint32Array(n).map((_, i) => i), w = (i) => { while (I[i] !== i) i = I[i] = I[I[i]]; return i; }; for (let i = 0; i < m.F.length; i += 3) { const a = w(m.F[i]); I[w(m.F[i + 1])] = a; I[w(m.F[i + 2])] = a; } const S = new Set(); for (let i = 0; i < m.F.length; i += 3) S.add(w(m.F[i])); return S.size > 8; }
 async function Rd(n, ai) {
   const L = Array.isArray(n) ? n : [n]; let nt = [], nm = L[0].name; kt("#note").textContent = "";
   let t = await zr("Читаю модель…", async () => { const q = await read3d(L), h = q.s; nt = q.notes; if (L.length > 1 || /\.zip$/i.test(nm)) nm = q.name;
     if (q.up === "y") for (let u = 0; u < h.length; u += 3) { const d = h[u + 1]; h[u + 1] = -h[u + 2]; h[u + 2] = d; } return ai ? alignMesh(kh(h)) : kh(h); });
   for (const s of nt) { const p = document.createElement("p"); p.textContent = s; kt("#note").append(p); }
+  if (t) { const b = ss(t.V).d; if (b[1] > 1.6 * b[0] && !wheelsOf(t)) { const m = Gh(t, 2); if (wheelsOf(m)) t = m; } kt("#solid").checked = !!wheelsOf(t) || Vh(t) > 0.005 * t.F.length || manyParts(t); }
   t && (ai && fineGap(), await ru(t, nm.replace(/\.[^.]+$/, ""), wheelsOf(t) ? (fineGap(), 0) : ai ? 1 : void 0, ai));
   return t;
 }
@@ -6277,10 +6314,10 @@ function wheelsOf(m) { if (m.wh !== undefined) return m.wh; const b = ss(m.V), [
   for (let i = 0; i < m.F.length; i += 3) { const t = [P(m.F[i]), P(m.F[i + 1]), P(m.F[i + 2])], y0 = Math.max(0, Math.ceil(Math.min(t[0][1], t[1][1], t[2][1]) - 0.5)), y1 = Math.min(h - 1, Math.floor(Math.max(t[0][1], t[1][1], t[2][1]) + 0.5)); for (let y = y0; y <= y1; y++) { let a = 1e9, c = -1e9; for (let j = 0; j < 3; j++) { const p = t[j], q = t[(j + 1) % 3], v = Math.max(Math.min(p[1], q[1]), Math.min(Math.max(p[1], q[1]), y)); if (Math.abs(v - y) > 0.5) continue; const x = Math.abs(p[1] - q[1]) < 1e-6 ? [p[0], q[0]] : [p[0] + ((v - p[1]) / (q[1] - p[1])) * (q[0] - p[0])]; for (const e of x) { a = Math.min(a, e); c = Math.max(c, e); } } for (let x = Math.max(0, Math.round(a)); x <= Math.min(w - 1, Math.round(c)); x++) d[x + y * w] = 1; } }
   const f = findWheels(d, w, h); return (m.wh = f.sure && f.round ? f.list.map((q) => ({ x: (q.x - 2) / k / L, z: (h - 2 - q.y) / k / L, r: q.r / k / L })) : null); }
 const q_circ = (x, y, r, n = 96) => Array.from({ length: n }, (_, i) => [x + r * Math.cos((i / n) * 2 * Math.PI), y + r * Math.sin((i / n) * 2 * Math.PI)]);
-function splitWheels(n) { n.wheels = null; n.wparts = []; n.wrods = []; if (n.axis !== 0 || !kt("#ws").checked || kt("#bk").value === "no") return; const wh = wheelsOf(Zs) || [], w0 = (Zs.w0 || []).filter((q) => !wh.some((w) => w.x === q.x && w.r === q.r)); if (!wh.length && !w0.length) return;
+function splitWheels(n) { n.wheels = null; n.wparts = []; n.wrods = []; if (n.axis === 2 || !kt("#ws").checked || kt("#bk").value === "no") return; const wh = wheelsOf(Zs) || [], w0 = (Zs.w0 || []).filter((q) => !wh.some((w) => w.x === q.x && w.r === q.r)); if (!wh.length && !w0.length) return;
   const len = n.box.d[0], mid = n.box.d[1] / 2, V = kn.V, t = n.t, H = rset();
   const wMk = (q) => { const w = { x: q.x * len, z: q.z * len, r: q.r * len, c: q.c, g: q.g }; w.z = Math.max(w.z, w.r); let T = 0; for (let i = 0; i < V.length; i += 3) if (V[i + 2] < w.z && Math.abs(V[i] - w.x) < w.r) T = Math.max(T, Math.abs(V[i + 1] - mid)); w.T = T || mid; w.k = Math.max(2, Math.min(5, Math.round((0.27 * w.T - t) / n.pitch) + 1)); w.in = Math.max(0.33 * w.T, (w.k - 1) * n.pitch + t + 4); return w; }; n.wheels = wh.map(wMk); const arch = n.wheels.concat(w0.map(wMk));
-  const out = []; for (const l of byLayer(n)) { if (!l.length) continue; const c = n.w0 + l[0].s * n.pitch, cut = []; for (const w of arch) { const R = w.r * 1.12 + t / 2, dx = Math.abs(c - w.x); if (dx >= R) continue; const hz = w.z + Math.sqrt(R * R - dx * dx); cut.push(q_rc(-1e4, -1e4, 1e4 + mid - w.T + w.in, 1e4 + hz), q_rc(mid + w.T - w.in, -1e4, 1e4, 1e4 + hz)); }
+  const out = []; for (const l of byLayer(n)) { if (!l.length) continue; const c = n.w0 + l[0].s * n.pitch, cut = []; for (const w of arch) { const R = w.r * 1.12 + t / 2, dx = Math.abs(c - w.x); if (n.axis === 1) { if (w.T - Math.abs(c - mid) < w.in) cut.push(q_circ(w.x, w.z, R), q_rc(w.x - R, -1e4, 2 * R, 1e4 + w.z)); continue; } if (dx >= R) continue; const hz = w.z + Math.sqrt(R * R - dx * dx); cut.push(q_rc(-1e4, -1e4, 1e4 + mid - w.T + w.in, 1e4 + hz), q_rc(mid + w.T - w.in, -1e4, 1e4, 1e4 + hz)); }
     if (!cut.length) { out.push(...l); continue; } let ps = []; for (const p of l) { const u = polyOp(_n.ClipType.ctDifference, [p.o], cut), outs = u.filter((g) => Di(g) > 0), ho = [...p.h, ...u.filter((g) => Di(g) < 0)]; for (const o of outs) { const hs = ho.filter((g) => inPoly([o], g[0][0], g[0][1])).map((g) => (Di(g) > 0 ? g.slice().reverse() : g)); const hd = hs.length ? polyOp(_n.ClipType.ctDifference, [o], hs) : [o], oo = hd.filter((g) => Di(g) > 0).sort((a, b) => Di(b) - Di(a))[0]; if (!oo) continue; const hh = hd.filter((g) => Di(g) < 0 && inPoly([oo], g[0][0], g[0][1])); ps.push({ ...p, o: oo, h: hh, area: Di(oo) - hh.reduce((s, g) => s + Math.abs(Di(g)), 0), rods: [], ins: undefined }); } }
     // под кузовом остаются обрезки осей и днища: их не режем
     ps.sort((a, b) => b.area - a.area); ps = ps.filter((p, i) => !i || p.area > 0.12 * ps[0].area); ps.forEach((p, i) => (p.name = l[0].s + 1 + (ps.length > 1 ? "-" + (i + 1) : ""))); out.push(...ps); }
@@ -6291,7 +6328,7 @@ function splitWheels(n) { n.wheels = null; n.wparts = []; n.wrods = []; if (n.ax
     for (let i = 0; i < w.k; i++) { const h = i ? win.map((q) => q.slice()) : [q_circ(x, z, ri).reverse()], o = q_circ(x, z, r); n.wparts.push({ s: 0, wheel: no, i, yc: mid + sd * (w.T - t / 2 - i * n.pitch), wx: x, wr: r, rw, name: `К${no}-${i + 1}`, mk: `0${no}-${i + 1}`, o, h, area: Di(o) - h.reduce((s, q) => s + Math.abs(Di(q)), 0), rods }); }
     n.wrods.push({ d, len: Math.ceil((w.k - 1) * n.pitch + t + 14), k: w.k, thin: !big, no }); })); }
 function makeBase(n, o) {
-  splitWheels(n);
+  splitWheels(n); if (n.solid) noSliver(n);
   const z0 = n.axis === 2 ? n.w0 - n.t / 2 : n.wheels ? n.box.lo[2] : Math.min(...n.parts.map((p) => q_bb2(p.o)[1])); n.z0 = z0;
   for (const p of n.parts) p.foot = n.axis === 2 ? p.s === 0 : q_bb2(p.o)[1] <= z0 + 1.5;
   n.fix = []; n.fx = o.fix; n.load = o.load; if (o.kind === "no") return (n.base = null);
@@ -6455,7 +6492,9 @@ new ResizeObserver(drawRods).observe(kt("#rcw"));
 // после нарезки на слои: шпильки, номера, раскладка, цена
 async function finish(fit) { await zr("Ставлю шпильки и раскладываю…", async () => { const n = Xt, H = rset(), foc = q_focus?.name; if (!n) return; const cnt = kt("#upto");
     n.parts = n.parts.filter((p) => !p.wheel); for (const p of n.parts) p.rods = []; n.rods = []; let lost = 0;
-    if (q_own) { n.hole = H.hole; lost = ownRods(n, q_own, gi("size"), H); } else { Zh(n, { hole: H.hole, edge: H.edge, perLink: 2 }); for (const r of n.rods) { r.d = H.hole; r.k = H.hole / 2 + H.edge; } if (kt("#thinOn").checked) thinRods(n, Math.min(H.thin, H.hole), H.tedge); }
+    const auto = () => { for (const p of n.parts) p.rods = []; Zh(n, { hole: H.hole, edge: H.edge, perLink: 2 }); for (const r of n.rods) { r.d = H.hole; r.k = H.hole / 2 + H.edge; } if (kt("#thinOn").checked) thinRods(n, Math.min(H.thin, H.hole), H.tedge); };
+    if (n.solid && !n.tied) { n.tied = 1; n.cut0 = 0; auto(); for (let i = 0; i < 8 && tieLoose(n); i++) auto(); n.cut0 = dropLoose(n); reName(n); if (q_own) { for (const p of n.parts) p.rods = []; n.rods = []; } }
+    if (q_own) { n.hole = H.hole; lost = ownRods(n, q_own, gi("size"), H); } else auto();
     baseHoles(n); finishRods(n); n.parts.push(...(n.wparts || [])); Kh(n, 12); const [o, a] = [gi("sw"), gi("sh")]; fixRods(n); Jh(n, { sw: Math.max(o, a), sh: Math.min(o, a), gap: gi("sgap"), margin: 10 });
     q_focus = foc ? n.parts.find((p) => p.name === foc) || null : null; const was = +cnt.value === +cnt.max; cnt.max = n.n; if (fit !== undefined || was) cnt.value = n.n; Id();
     const h = Ia(n), st = (n.st = stability(n)), fi = (n.fixi = fixInfo(n)), u = (p, g) => `<div><dt>${p}</dt><dd>${g}</dd></div>`; kt("#res").hidden = false; yn(".dl").forEach((p) => (p.disabled = false));
@@ -6468,7 +6507,7 @@ async function finish(fit) { await zr("Ставлю шпильки и раскл
     if (fi && fi.n && fi.u > 1) li.push(["bad", n.axis === 2 ? fixRod(n) : "Креплений к плите мало. Возьмите толще металл, больше креплений или меньшую нагрузку."]); if (fi && fi.u <= 1 && st.push < n.load && !B.holes.some((h) => h.ank)) li.push(["", `Фигура на плите держится, но сама плита от толчка ${n.load} кг опрокинется. Поставьте 4 анкера.`]); if (fi && n.fx === "bolt" && fi.weld) li.push(["", `Часть болтов не поместилась, эти места приварить: ${fi.weld} шт.`]); fixCard(n);
     if (n.big.length) li.push(["bad", `Не влезли в лист: ${n.big.map((p) => p.name).join(", ")}. Их нет в DXF. Уменьшите вещь или возьмите лист больше.`]);
     if (n.loose.length) li.push(["bad", "Без шпильки, только приварить: " + names(n.loose)]); const one = h.one.filter((p) => !p.tab); if (one.length) li.push(["", "На одной шпильке, могут повернуться: " + names(one)]);
-    if (n.groups > 1) li.push(["bad", `Фигура распалась на ${n.groups} отдельные части. Добавьте шпильки вручную или выберите другое направление реза.`]); if (lost) li.push(["", `Ваших шпилек не поместилось: ${lost}.`]); if (n.dropped) li.push(["", `Убраны крошечные кусочки: ${n.dropped} шт.`]);
+    if (n.groups > 1) li.push(["bad", `Фигура распалась на ${n.groups} отдельные части. Добавьте шпильки вручную или выберите другое направление реза.`]); if (lost) li.push(["", `Ваших шпилек не поместилось: ${lost}.`]); if (n.cut0) li.push(["", `Убраны куски, которые не за что закрепить: ${n.cut0} шт.`]); if (n.dropped) li.push(["", `Убраны крошечные кусочки: ${n.dropped} шт.`]);
     kt("#warn").innerHTML = li.map(([c, t]) => `<li class="${c}">${t}</li>`).join(""); showPrice(); Fr(); Av(); drawRods(); if (fit !== undefined) Tv(fit); }); }
 
 var au = (n, t, e) => {
@@ -6512,7 +6551,7 @@ kt("#wpP").oninput = (e) => q_ring(wpTry((L) => whMove(L, q_sel.j, +e.target.val
 yn("[data-wa]").forEach((b) => (b.onclick = () => { q_all = +b.dataset.wa; wpUI(); })); kt("#wpX").onclick = () => { q_sel = null; wpUI(); }; kt("#wpU").onclick = () => q_undo.length && kt("#busy").hidden && whSet(q_undo.pop(), 0);
 kt("#wpDel").onclick = () => whSet(q_all ? [] : whClone().filter((_, i) => i !== q_sel.j));
 kt("#wpA").onclick = async () => { if (!kt("#busy").hidden) return; const s = q_sel, old = kt("#ws").checked && Xt.wheels ? whClone() : [], r = old[0]?.r || 0.07, L = old.concat({ x: s.x / Xt.box.d[0], z: r * 1.02, r }), j = L.length - 1; const x0 = L[j].x; if (L.some((w, i) => i !== j && Math.abs(w.x - x0) < (w.r + r) * 1.03)) { L[j].r = Math.min(...L.slice(0, j).map((w) => Math.abs(w.x - x0) / 1.03 - w.r)); L[j].z = L[j].r * 1.02; if (L[j].r < 0.015) return Da("Здесь уже стоит колесо. Щёлкните в другом месте.", true); }
-  if (La !== 0) { La = 0; Hr("[data-ax]", kt('[data-ax="0"]')); resetOwn(); } kt("#ws").checked = true; if (kt("#bk").value === "no") kt("#bk").value = "rect"; q_all = 0; q_sel = { k: "w", j }; await whSet(L); };
+  if (La === 2) { La = 0; Hr("[data-ax]", kt('[data-ax="0"]')); resetOwn(); } kt("#ws").checked = true; if (kt("#bk").value === "no") kt("#bk").value = "rect"; q_all = 0; q_sel = { k: "w", j }; await whSet(L); };
 const wpCol = (k, v) => { if (!q_sel) return; if (q_sel.k === "w" && !q_all) { const w = Zs.wh[q_sel.j], [c, g] = wpC(w); w.c = k === "c" ? v : c; w.g = k === "g" ? v : g; if (Xt.wheels[q_sel.j]) Object.assign(Xt.wheels[q_sel.j], { c: w.c, g: w.g }); showPrice(); kr === "body" ? $s("layers") : Fr(); } else { q_cp = q_sel.k; colDo(k, v); } wpUI(); };
 kt("#wpS").onclick = (e) => { const b = e.target.closest("[data-wc]"); if (b) wpCol("c", b.dataset.wc); }; kt("#wpCc").oninput = (e) => wpCol("c", e.target.value.toLowerCase()); yn("[data-wf]").forEach((b) => (b.onclick = () => wpCol("g", +b.dataset.wf)));
 kt("#wed").onclick = () => { if (kr !== "layers" || !kt("#sheets").hidden || !kt("#rodv").hidden) $s("layers"); wpPick({ k: "w", j: 0 }); if (innerWidth <= 860) kt(".stage").scrollIntoView({ block: "center" }); };
@@ -6555,7 +6594,7 @@ function figPic() { const W = 1000, H = 700, k = kr, up = kt("#upto").value, ex 
   try { Fr(); Cd(q_hl); qn.clearViewOffset(); nu.setPixelRatio(1); nu.setSize(W, H, false); qn.aspect = W / H; Tv(true); nu.render(as, qn); c.width = W; c.height = H; c.getContext("2d").drawImage(Oi, 0, 0); return c.toDataURL("image/jpeg", 0.8); }
   finally { kr = k; kt("#upto").value = up; kt("#ex").value = ex; nu.setPixelRatio(pr); Oi._w = 0; iu.target.copy(tg); qn.position.copy(pos); iu.update(); Fr(); Ks = true; } }
 const PAR = ["size", "t", "gap", "sw", "sh", "sgap", "hole", "edge", "thin", "bt", "bm", "fn"];
-async function figItem(u, q) { const n = Xt, r = q_price(n), B = n.base, f = TS.uid(), p = { axis: La, bk: kt("#bk").value, ba: +kt("#ba").value, fx: kt("#fx").value, fl: +kt("#fl").value, fp: kt("#fp").checked ? 1 : 0, ws: kt("#ws").checked ? 1 : 0, wh: Zs.wh || undefined, w0: Zs.w0 || undefined, ...q_col, thinOn: kt("#thinOn").checked ? 1 : 0, fill: kt("#fill").checked ? 1 : 0, hrs: hrsOwn, own: q_own }; for (const k of PAR) p[k] = gi(k);
+async function figItem(u, q) { const n = Xt, r = q_price(n), B = n.base, f = TS.uid(), p = { axis: La, bk: kt("#bk").value, ba: +kt("#ba").value, fx: kt("#fx").value, fl: +kt("#fl").value, fp: kt("#fp").checked ? 1 : 0, ws: kt("#ws").checked ? 1 : 0, wh: Zs.wh || undefined, w0: Zs.w0 || undefined, ...q_col, thinOn: kt("#thinOn").checked ? 1 : 0, fill: kt("#fill").checked ? 1 : 0, solid: kt("#solid").checked ? 1 : 0, hrs: hrsOwn, own: q_own }; for (const k of PAR) p[k] = gi(k);
   await TS.figPut(f, { V: Zs.V, F: Zs.F, ts: Date.now() }); const d = n.box.d.map((v) => Math.round(v)).join(" × ");
   return TS.sanFig({ fig: 1, u, f, q, name: kt("#oname").value.trim() || "Фигура", price: r.price, cost: Math.round(r.cost), pic: figPic(), p, shop: jh(n, Br),
     desc: [`Габарит: ${d} мм`, `Металл: ${q_n1(n.t)} мм, слоёв: ${n.n}`, B ? `Подставка: ${Math.round(B.w)} × ${Math.round(B.d)} мм, лист ${q_n1(B.t)} мм` : "", q_env.pnt ? "Покраска: порошковая" : "Без покраски", ...colLines(n), `Вес: около ${q_nf(Math.max(1, n.st.m))} кг`].filter(Boolean).join("\n") }); }
@@ -6569,7 +6608,7 @@ kt("#oit").onclick = (e) => { const b = e.target.closest("[data-a]"), u = b?.clo
 async function openFig(u) { const o = oAll().find((o) => oFig(o, u)), i = o && TS.sanFig(oFig(o, u)); if (!i) { oSay("Этой фигуры уже нет в заказе."); return false; }
   const m = await zr("Открываю фигуру…", () => TS.figGet(i.f).catch(() => null)); if (!TS.okMesh(m)) { Da("Самой фигуры в этом браузере нет. Загрузите копию заказов из файла в Темір Ою.", true); return false; }
   TS.set("temir-open", o.id); const p = i.p; for (const k of PAR) if (p[k] !== undefined) kt("#" + k).value = p[k]; kt("#bk").value = p.bk; kt("#ba").value = [0, 13, 17].includes(p.ba) ? p.ba : 0; colSet(p); colPaint(); colUI(); kt("#fx").value = p.fx; kt("#fl").value = [20, 100, 200].includes(p.fl) ? p.fl : 100; kt("#fp").checked = p.fp !== 0; if (p.fn === undefined) kt("#fn").value = 0; kt("#thinOn").checked = !!p.thinOn; hrsOwn = p.hrs >= 0 ? p.hrs : -1; kt("#hrs").value = hrsOwn >= 0 ? hrsOwn : "";
-  resetOwn(); q_own = p.own; Zs = { V: m.V, F: m.F, wh: p.wh?.length ? p.wh : null, w0: p.w0 }; kt("#ws").checked = p.ws === 1; Br = i.name; La = p.axis; Hr("[data-ax]", kt(`[data-ax="${La}"]`)); kt("#fill").checked = !!p.fill; kt("#oname").value = i.name; edF = u; $s("layers"); await Vr(true); oUI(); return true; }
+  resetOwn(); q_own = p.own; Zs = { V: m.V, F: m.F, wh: p.wh?.length ? p.wh : null, w0: p.w0 }; kt("#ws").checked = p.ws === 1; Br = i.name; La = p.axis; Hr("[data-ax]", kt(`[data-ax="${La}"]`)); kt("#fill").checked = !!p.fill; kt("#solid").checked = !!p.solid; kt("#oname").value = i.name; edF = u; $s("layers"); await Vr(true); oUI(); return true; }
 kt("#ofile").onclick = async () => { const o = oCur(), { figs } = await TS.packFigs([o]); au(JSON.stringify({ temir: 1, from: "qabat", orders: [o], env: TS.get("temir-env") || {}, figs }), "temir-zakaz-" + o.num + ".json", "application/json"); };
 // цены и лист меняются в любой из программ
 function envSync() { const d = TS.get("temir-env"); if (!d) return; let ch = 0; for (const k in q_env) if (d[k] !== null && Number.isFinite(+d[k]) && +d[k] >= 0 && +d[k] !== q_env[k]) { q_env[k] = +d[k]; ch = 1; } if (ch) { envForm(); showPrice(); } }
