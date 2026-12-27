@@ -59,7 +59,7 @@ details summary::after{content:"";width:8px;height:8px;margin-left:10px;border:s
 .act{display:grid;gap:8px}
 @media(max-width:900px){#work .in{grid-template-columns:minmax(0,1fr)}.stage{position:static}.view{height:46vh;min-height:300px}}
 </style>
-<header class="top"><div class="in"><span class="logo">Темір Ою</span><nav class="tl"><span class="lang" role="group" aria-label="Тіл / Язык" translate="no"><button type="button" data-lang="kk" aria-pressed="false">Қаз</button><button type="button" data-lang="ru" aria-pressed="true">Рус</button></span><button id="toorders" type="button">Мои заказы</button><a href="#catalog">Все изделия</a><a href="Temir_Qabat.html" target="temir-qabat">3D-фигуры</a></nav></div></header>
+<header class="top"><div class="in"><span class="logo">Темір Ою</span><nav class="tl"><span class="lang" role="group" aria-label="Тіл / Язык" translate="no"><button type="button" data-lang="kk" aria-pressed="false">Қаз</button><button type="button" data-lang="ru" aria-pressed="true">Рус</button></span><button id="toorders" type="button">Мои заказы</button><a href="#catalog">Все изделия</a></nav></div></header>
 <main>
 <section id="work"><div class="in">
  <div class="stage"><h1 id="name">Ворота распашные</h1><p><span id="dims"></span> <b id="mprice"></b></p>
@@ -1321,7 +1321,6 @@ PDF не получился. Попробуйте ещё раз.|PDF шықпа�
 БЕЗ ШПИЛЬКИ, приварить|ШПИЛЬКАСЫЗ, дәнекерлеу керек
 лист|табақ
 кг|кг
-3D-фигуры|3D мүсіндер
 Ворота и изделия|Қақпа мен бұйымдар
 5. Заказ|5. Тапсырыс
 Заказ|Тапсырыс
@@ -1330,12 +1329,6 @@ PDF не получился. Попробуйте ещё раз.|PDF шықпа�
 Добавить фигуру в заказ|Мүсінді тапсырысқа қосу
 Добавить как ещё одну фигуру|Тағы бір мүсін ретінде қосу
 Сохранить изменения в заказе|Тапсырыстағы өзгерісті сақтау
-Открыть в Темір Қабат|Темір Қабат ішінде ашу
-Добавить 3D-фигуру|3D мүсін қосу
-КП и лист для цеха в Темір Ою|КҰ мен цех парағы Темір Ою ішінде
-Файлы Temir_Oyu.html и Temir_Qabat.html держите в одной папке.|Temir_Oyu.html мен Temir_Qabat.html файлдарын бір қалтада сақтаңыз.
-Заказ не виден в Темір Ою?|Тапсырыс Темір Ою ішінде көрінбей ме?
-Некоторые браузеры не дают двум файлам общую память. Сохраните заказ в файл и загрузите его в Темір Ою: «Мои заказы», «Загрузить из файла».|Кейбір браузерлер екі файлға ортақ жад бермейді. Тапсырысты файлға сақтап, Темір Ою ішінде жүктеңіз: «Менің тапсырыстарым», «Файлдан жүктеу».
 Сохранить заказ в файл|Тапсырысты файлға сақтау
 Новый заказ|Жаңа тапсырыс
 Новый заказ № {}|Жаңа тапсырыс № {}
@@ -1345,7 +1338,6 @@ PDF не получился. Попробуйте ещё раз.|PDF шықпа�
 Изменения сохранены в заказе № {}.|Өзгерістер № {} тапсырыста сақталды.
 Этой фигуры уже нет в заказе.|Бұл мүсін тапсырыста жоқ.
 Не хватило места в памяти браузера. Сохраните копию заказов в файл и удалите старые.|Браузер жадында орын жетпеді. Тапсырыстар көшірмесін файлға сақтап, ескілерін жойыңыз.
-Самой фигуры в этом браузере нет. Загрузите копию заказов из файла в Темір Ою.|Мүсіннің өзі бұл браузерде жоқ. Темір Ою ішінде тапсырыстар көшірмесін файлдан жүктеңіз.
 Открываю фигуру…|Мүсін ашылуда…
 Итого по заказу|Тапсырыс бойынша барлығы
 Штук|Дана
@@ -1362,8 +1354,7 @@ PDF не получился. Попробуйте ещё раз.|PDF шықпа�
 Покраска: порошковая|Бояу: ұнтақты
 Без покраски|Боясыз
 Вес: около {} кг|Салмағы: шамамен {} кг
-Чертёж DXF этой фигуры скачайте в Темір Қабат.|Бұл мүсіннің DXF сызбасын Темір Қабат ішінен жүктеңіз.
-Цены общие с Темір Ою.|Бағалар Темір Ою-мен ортақ.
+Чертёж DXF этой фигуры в отдельном файле.|Бұл мүсіннің DXF сызбасы бөлек файлда.
 Размер, мм|Өлшемі, мм
 Лист|Табақ
 Копия: {}. Большие фигуры не вошли, их осталось: {}.|Көшірме: {}. Үлкен мүсіндер сыймады, қалғаны: {}.
@@ -11143,8 +11134,7 @@ function sums(){const e=$('ordsum');if(!e)return;e.textContent=nf(total(ord))+' 
 function ordForm(){if(!ord)return;const e=edItem(),inp=(k,n,t='text',x='')=>`<label>${n}<input type="${t}" id="od-${k}" value="${esc(ord[k])}" ${x}></label>`;
   $('ord').innerHTML=`<div class="hd"><h3>Заказ № ${ord.num} от ${dat(ord.date)}</h3><button type="button" data-a="list">Все</button></div>`
   +(e?'<button type="button" class="go" data-a="upd">Сохранить изменения в заказе</button><button type="button" data-a="add">Добавить как ещё одно изделие</button>':'<button type="button" class="go" data-a="add">Добавить это изделие в заказ</button>')
-  +ord.items.map(i=>i.fig?`<div class="oi" data-u="${i.u}"><span><b>${iName(i)}</b><br><span class="small">${esc(i.desc.split('\n')[0])}</span></span><div class="q"><label>Штук<input type="number" min="1" data-k="q" value="${i.q}"></label><label>Цена за 1 шт., ₸<input type="number" min="0" data-k="price" value="${i.price}"></label></div><div class="b"><a href="Temir_Qabat.html#fig=${i.u}" target="temir-qabat">Открыть в Темір Қабат</a><button type="button" data-a="del">Убрать</button></div></div>`:`<div class="oi${e===i?' on':''}" data-u="${i.u}"><span><b>${findCat(i.id).n}</b><br><span class="small">${dimT(i.id,i.o)}${i.o.pat==='taza'?'':', '+PAT[i.o.pat].n}${i.ph?', в КП фото объекта':''}</span></span><div class="q"><label>Штук<input type="number" min="1" data-k="q" value="${i.q}"></label><label>Цена за 1 шт., ₸<input type="number" min="0" data-k="price" value="${i.price}"></label></div><div class="b"><button type="button" data-a="edit">${e===i?'Открыто':'Изменить'}</button><button type="button" data-a="del">Убрать</button></div></div>`).join('')
-  +'<a class="ol" href="Temir_Qabat.html" target="temir-qabat">Добавить 3D-фигуру</a>'
+  +ord.items.map(i=>i.fig?`<div class="oi" data-u="${i.u}"><span><b>${iName(i)}</b><br><span class="small">${esc(i.desc.split('\n')[0])}</span></span><div class="q"><label>Штук<input type="number" min="1" data-k="q" value="${i.q}"></label><label>Цена за 1 шт., ₸<input type="number" min="0" data-k="price" value="${i.price}"></label></div><div class="b"><button type="button" data-a="del">Убрать</button></div></div>`:`<div class="oi${e===i?' on':''}" data-u="${i.u}"><span><b>${findCat(i.id).n}</b><br><span class="small">${dimT(i.id,i.o)}${i.o.pat==='taza'?'':', '+PAT[i.o.pat].n}${i.ph?', в КП фото объекта':''}</span></span><div class="q"><label>Штук<input type="number" min="1" data-k="q" value="${i.q}"></label><label>Цена за 1 шт., ₸<input type="number" min="0" data-k="price" value="${i.price}"></label></div><div class="b"><button type="button" data-a="edit">${e===i?'Открыто':'Изменить'}</button><button type="button" data-a="del">Убрать</button></div></div>`).join('')
   +`<div class="two">${inp('client','Клиент')}${inp('tel','Телефон','tel')}</div>${inp('adr','Адрес объекта')}<div class="two">${inp('days','Срок, рабочих дней','number','min="0"')}${inp('pre','Предоплата, %','number','min="0" max="100"')}${inp('ship','Доставка, ₸','number','min="0"')}${inp('inst','Монтаж, ₸','number','min="0"')}</div>${inp('memo','Заметка для цеха, клиент не видит')}
   <div class="sum"><span>Итого</span><span id="ordsum"></span></div><p class="small" id="ordgain"></p>
   <button type="button" class="go" data-a="kp">КП для клиента, PDF</button><button type="button" data-a="shop">Лист для цеха, PDF</button><p class="small" id="ordsay" role="status"></p>`;sums()}
@@ -11259,7 +11249,7 @@ const syncAll=()=>{syncEnv();syncOrd()};addEventListener('storage',e=>{if(e.key=
 async function kpFig(d,i){const w=430,h=300,L=tT(i.desc),tw=d.W-2*d.m-w-30;d.font(21);const H=Math.max(h,130+d.wrap(L,tw).length*21*1.36);d.need(H+40);d.line();d.gap(18);const y=d.y,X=d.m+w+30;drawPic(d,null,d.m,y,w,h);if(i.pic)try{const p=await loadImg(i.pic),k=Math.min(w/p.width,h/p.height);d.x.drawImage(p,d.m+(w-p.width*k)/2,y+(h-p.height*k)/2,p.width*k,p.height*k)}catch{}
   let q=y;q+=d.text(tU(i.name),{x:X,w:tw,z:28,b:2,y:q})+6;q+=d.text(L,{x:X,w:tw,z:21,y:q,raw:true})+12;d.text(`${nf(i.q)} шт. × ${nf(i.price)} ₸ = ${nf(i.q*i.price)} ₸`,{x:X,w:tw,z:25,b:1,y:q});d.y=Math.max(y+h,q+36)+18}
 function shopFig(d,i,ix,p){if(ix)d.add();else d.gap(20);d.need(510);d.line();d.gap(14);d.text(`${ix+1}. ${tU(i.name)}, ${nf(i.q)} шт.`,{z:32,b:2});d.gap(10);const y=d.y,w=570,h=400;drawPic(d,null,d.m,y,w,h);if(p){const k=Math.min(w/p.width,h/p.height);d.x.drawImage(p,d.m+(w-p.width*k)/2,y+(h-p.height*k)/2,p.width*k,p.height*k)}
-  const a=d.text(i.desc,{x:d.m+w+24,w:d.W-2*d.m-w-24,z:20,y});d.text('Чертёж DXF этой фигуры скачайте в Темір Қабат.',{x:d.m+w+24,w:d.W-2*d.m-w-24,z:20,b:1,y:y+a+12});d.y=y+h+20;if(i.q>1)d.text(`Ниже всё на 1 изделие. Повторить ${nf(i.q)} раз.`,{z:23,b:1,c:'#b3202f'});
+  const a=d.text(i.desc,{x:d.m+w+24,w:d.W-2*d.m-w-24,z:20,y});d.text('Чертёж DXF этой фигуры в отдельном файле.',{x:d.m+w+24,w:d.W-2*d.m-w-24,z:20,b:1,y:y+a+12});d.y=y+h+20;if(i.q>1)d.text(`Ниже всё на 1 изделие. Повторить ${nf(i.q)} раз.`,{z:23,b:1,c:'#b3202f'});
   const rows=[];for(const l of i.shop.replace(/\r/g,'').split('\n').slice(2)){const c=l.trim().split('\t');if(c.length>3)rows.push([c[0],c[1].replace(/ мм$/,''),c[2].replace(/^лист /,''),c[3].startsWith('БЕЗ')?'сварить':c[3]]);else if(l.trim())d.text(l.trim(),{z:/^[А-ЯЁ]{5}/.test(l)?22:18,b:/^[А-ЯЁ]{5}/.test(l)?1:0});else d.gap(10)}
   if(rows.length){const n=Math.ceil(rows.length/2),H=[['Деталь',1.1],['Размер, мм',1.5],['Лист',.8],['Шпильки',2.4]];d.gap(8);d.table([...H,...H],Array.from({length:n},(_,k)=>[...rows[k],...(rows[k+n]||['','','',''])]),17)}}
 
