@@ -1,0 +1,1 @@
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^temir-[0-9a-f]{10}$/.test(x)).map(x=>caches.delete(x)))).then(()=>self.registration.unregister())));
