@@ -1,0 +1,1 @@
+{"name": "Темір", "short_name": "Темір", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f7f3f1", "theme_color": "#f7f3f1", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
